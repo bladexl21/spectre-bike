@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.spectre-bike.dk/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/gravel</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/gravel"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/gravel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/gravel"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/gravel</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/gravel"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/gravel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/gravel"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/racer</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/racer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/road"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/racer"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/road</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/racer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/road"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/racer"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/enkeltstart</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/enkeltstart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/time-trial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/enkeltstart"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/time-trial</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/enkeltstart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/time-trial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/enkeltstart"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/hjul</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/hjul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/wheels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/hjul"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/wheels</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/hjul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/wheels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/hjul"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/henrik-svarre</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/henrik-svarre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/henrik-svarre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/henrik-svarre"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/henrik-svarre</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/henrik-svarre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/henrik-svarre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/henrik-svarre"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/kontakt</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/kontakt"/>
+  </url>
+  <url>
+    <loc>https://www.spectre-bike.dk/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://www.spectre-bike.dk/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.spectre-bike.dk/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spectre-bike.dk/kontakt"/>
+  </url>
+</urlset>

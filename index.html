@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="Carbon gravelcykel og racercykel med håndbyggede hjul. Udviklet, kørt og håndbygget af danmarksmester Henrik Svarre. Cykelforretning i Hvidovre, åbent efter aftale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spectre-Bike">
+<meta property="og:image" content="uploads/spectre-grav_action.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="img/grav_action-1600.webp" imagesrcset="img/grav_action-800.webp 800w, img/grav_action-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap">
+<style>
+html{background:#0B0B0C}
+body{margin:0;background:#0B0B0C;color:#ECE8E2;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*{box-sizing:border-box}
+img{max-width:100%}
+a{color:#ECE8E2;text-decoration:none}
+a:hover{color:#B87333}
+input,textarea,button{font-family:inherit}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+::selection{background:#B87333;color:#0B0B0C}
+</style>
+</helmet>
+
+<div style="background:#0B0B0C;color:#ECE8E2;min-height:100vh;overflow-x:clip;hyphens:auto">
+
+<header onMouseLeave="{{ closeMega }}" style="position:fixed;top:0;left:0;right:0;z-index:50;background:{{ navBg }};transition:background .4s ease;border-bottom:1px solid {{ navBorder }}">
+  <sc-if value="{{ showSig }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#B87333;color:#0B0B0C;text-align:center;padding:8px 12px;font-family:'JetBrains Mono';font-size:10.5px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;line-height:1.4">{{ t.sig }}</div>
+  </sc-if>
+  <div style="max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px);height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="{{ r.home }}" aria-label="Spectre-Bike" style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:118%;font-size:26px;text-transform:uppercase;color:#ECE8E2">Spectre</a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Hovedmenu" style="display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+        <a href="{{ r.gravel }}" onMouseEnter="{{ closeMega }}" style="color:{{ navC.gravel }}">Gravel</a>
+        <button onMouseEnter="{{ openMega }}" onClick="{{ toggleMega }}" aria-expanded="{{ megaOpen }}" style="background:none;border:0;cursor:pointer;padding:26px 0;color:{{ bikesColor }};font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase;display:flex;gap:8px;align-items:center">{{ t.racerName }}<span style="color:#B87333">{{ megaCaret }}</span></button>
+        <a href="{{ r.wheels }}" onMouseEnter="{{ closeMega }}" style="color:{{ navC.wheels }}">{{ t.nav.wheels }}</a>
+        <a href="{{ r.henrik }}" onMouseEnter="{{ closeMega }}" style="color:{{ navC.henrik }}">{{ t.nav.henrik }}</a>
+        <a href="{{ r.contact }}" onMouseEnter="{{ closeMega }}" style="color:{{ navC.contact }}">{{ ui.contact }}</a>
+      </nav>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:18px">
+      <a href="{{ langHref }}" hreflang="{{ langCode }}" style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;color:#8F8A83;padding:10px 0"><span style="color:{{ daColor }}">DA</span> / <span style="color:{{ enColor }}">EN</span></a>
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <a href="{{ r.contact }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:12px 22px;border:1px solid #B87333;color:#B87333" style-hover="background:#B87333;color:#0B0B0C">{{ t.book }}</a>
+      </sc-if>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="background:none;border:0;color:#ECE8E2;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.16em;text-transform:uppercase;padding:14px 0 14px 6px;cursor:pointer">{{ menuLabel }}</button>
+      </sc-if>
+    </div>
+  </div>
+<sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid #1E1E21;background:#0B0B0C">
+      <div style="max-width:1600px;margin:0 auto;padding:32px clamp(20px,4vw,56px) 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1100px">
+        <sc-for list="{{ megaBikes }}" as="b" hint-placeholder-count="2">
+          <a href="{{ b.href }}" onClick="{{ closeMega }}" style="display:flex;flex-direction:column;gap:12px;color:#ECE8E2">
+            <div style="aspect-ratio:3/2;background:#121214;overflow:hidden"><img src="{{ b.img }}" alt="{{ b.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ b.pos }};transition:transform .8s ease" style-hover="transform:scale(1.04)"></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1">{{ b.name }}</span><span style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:15px;color:#B87333;white-space:nowrap">{{ b.price }}</span></div>
+            <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8F8A83">{{ b.meta }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:40;background:#0B0B0C;padding:140px 24px 36px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:36px">
+      <sc-for list="{{ bikes }}" as="b" hint-placeholder-count="4">
+        <a href="{{ b.href }}" style="display:flex;flex-direction:column;gap:8px;color:#ECE8E2">
+          <div style="aspect-ratio:3/2;background:#121214;overflow:hidden"><img src="{{ b.img }}" alt="{{ b.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ b.pos }}"></div>
+          <span style="font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px;line-height:1">{{ b.name }}</span>
+          <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.08em;color:#B87333">{{ b.price }}</span>
+        </a>
+      </sc-for>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:10px;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(30px,9vw,56px);line-height:1">
+      <a href="{{ r.home }}">{{ t.navHome }}</a>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+        <a href="{{ n.href }}">{{ n.label }}</a>
+      </sc-for>
+      <a href="{{ r.contact }}" style="color:#B87333">{{ t.book }}</a>
+    </nav>
+    <p style="margin:24px 0 0;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ t.footAddr }}</p>
+  </div>
+</sc-if>
+
+<main>
+
+<!-- FORSIDE -->
+<sc-if value="{{ p.home }}" hint-placeholder-val="{{ true }}">
+
+<section data-screen-label="Forside · Hero" style="position:relative;height:100svh;min-height:660px;overflow:hidden">
+  <img src="uploads/spectre-grav_action.jpg" srcset="img/grav_action-800.webp 800w, img/grav_action-1600.webp 1600w" sizes="100vw" fetchpriority="high" decoding="async" alt="{{ t.alt.gravAction }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pos.gravAction }};opacity:{{ heroGravOp }}">
+  <sc-if value="{{ heroRace }}" hint-placeholder-val="{{ false }}">
+    <img src="uploads/spectre-race_action.jpg" srcset="img/race_action-800.webp 800w, img/race_action-1600.webp 1600w" sizes="100vw" decoding="async" alt="{{ t.alt.raceAction }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pos.raceAction }}">
+  </sc-if>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,11,12,0.95) 0%, rgba(11,11,12,0.55) 42%, rgba(11,11,12,0) 72%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(11,11,12,0.6) 0%, rgba(11,11,12,0) 55%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,7vh,88px)">
+    <h1 style="margin:0 0 26px;font-family:'JetBrains Mono';font-weight:500;font-size:12px;line-height:1.6;letter-spacing:0.16em;text-transform:uppercase;color:#D08A4C;max-width:60ch">{{ t.home.h1 }}</h1>
+    <p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(50px,10.5vw,188px);line-height:0.86;letter-spacing:-0.015em;max-width:12ch">{{ heroL1 }}<br>{{ heroL2 }}</p>
+    <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px">
+      <p style="margin:0;max-width:470px;font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:#E2DDD5;text-wrap:pretty">{{ t.home.heroText }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="{{ r.gravel }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 28px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649;color:#0B0B0C">{{ t.home.ctaGravel }}</a>
+        <a href="{{ r.racer }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 28px;border:1px solid rgba(236,232,226,0.6);color:#ECE8E2" style-hover="background:#ECE8E2;color:#0B0B0C">{{ t.home.ctaRacer }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ t.statsLabel }}" style="border-bottom:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))">
+    <sc-for list="{{ t.stats }}" as="s" hint-placeholder-count="4">
+      <div style="padding:30px 20px 30px 0;border-bottom:1px solid #1E1E21;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;font-size:clamp(24px,2.4vw,32px);text-transform:uppercase;color:{{ s.c }}">{{ s.v }}</span>
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;line-height:1.5">{{ s.l }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Henrik" style="max-width:1600px;margin:0 auto;padding:clamp(96px,14vw,220px) clamp(20px,4vw,56px)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(48px,7vw,140px);align-items:end">
+    <div>
+      <h2 style="margin:0 0 36px;font-family:'JetBrains Mono';font-weight:500;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#B87333">{{ t.home.henrikH2 }}</h2>
+      <blockquote style="margin:0">
+        <p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:clamp(34px,5vw,86px);line-height:0.98;letter-spacing:-0.01em;text-wrap:balance">“{{ t.quote }}”</p>
+        <footer style="margin-top:22px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ t.quoteCtx }}</footer>
+      </blockquote>
+    </div>
+    <div style="display:flex;gap:22px;align-items:flex-end">
+      
+      <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:4px;min-width:0">
+        <span style="font-family:'Mrs Saint Delafield',cursive;font-size:46px;line-height:0.9;color:#B87333">Henrik Svarre</span>
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;line-height:1.7">{{ t.henrikRole }}</span>
+        <a href="{{ r.henrik }}" style="margin-top:6px;align-self:flex-start;font-family:'Archivo';font-style:italic;font-weight:800;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 2px;border-bottom:1px solid #B87333">{{ t.home.henrikLink }}</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 64px;max-width:1100px;margin-left:auto">
+    <p style="margin:0;font-size:18px;line-height:1.65;color:#B9B3AA;text-wrap:pretty">{{ t.home.henrikP1 }}</p>
+    <p style="margin:0;font-size:18px;line-height:1.65;color:#B9B3AA;text-wrap:pretty">{{ t.home.henrikP2 }}</p>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Modeller" style="border-top:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(44px,6vw,96px)">
+      <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,8vw,140px);line-height:0.88;letter-spacing:-0.015em">{{ t.home.modelsH2 }}</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:420px"><p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(20px,2vw,28px);line-height:1;color:#B87333">{{ ex.dream }}</p><p style="margin:0;font-size:16px;line-height:1.5;color:#B9B3AA">{{ ex.dreamP }} {{ t.home.modelsNote }}.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(48px,5vw,80px) clamp(24px,3vw,48px)">
+      <a href="{{ r.gravel }}" style="display:flex;flex-direction:column;gap:22px;color:#ECE8E2">
+        <div style="overflow:hidden;background:#0F0F11;aspect-ratio:3/2"><img src="img/g_black-1600.webp" srcset="img/g_black-800.webp 800w, img/g_black-1600.webp 1600w, img/g_black-2400.webp 2400w" sizes="(max-width:960px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.gravStudio }}" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.03)"></div>
+        <div style="border-top:1px solid #26262A;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px">
+            <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(38px,5vw,72px);line-height:0.9">Gravel</h3>
+            <span style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:24px;color:#B87333">39.000 kr</span>
+          </div>
+          <span style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8F8A83">{{ t.gravel.meta }}</span>
+          <span style="font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.gravelLink }}</span>
+        </div>
+      </a>
+      <a href="{{ r.racer }}" style="display:flex;flex-direction:column;gap:22px;color:#ECE8E2">
+        <div style="overflow:hidden;background:#0F0F11;aspect-ratio:3/2"><img src="img/r_side-1600.webp" srcset="img/r_side-800.webp 800w, img/r_side-1600.webp 1600w, img/r_side-2400.webp 2400w" sizes="(max-width:960px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.raceStudio }}" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.03)"></div>
+        <div style="border-top:1px solid #26262A;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px">
+            <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(38px,5vw,72px);line-height:0.9">{{ t.racerName }}</h3>
+            <span style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:24px;color:#B87333">45.000 kr</span>
+          </div>
+          <span style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8F8A83">{{ t.racer.meta }}</span>
+          <span style="font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.racerLink }}</span>
+        </div>
+      </a>
+    </div>
+    <a href="{{ r.tt }}" style="margin-top:clamp(56px,6vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 48px;align-items:center;color:#ECE8E2;border-top:1px solid #26262A;padding-top:clamp(32px,4vw,56px)">
+      <div style="overflow:hidden;background:#0F0F11;aspect-ratio:3/2"><img src="img/t_side-1600.webp" srcset="img/t_side-800.webp 800w, img/t_side-1600.webp 1600w, img/t_side-2400.webp 2400w" sizes="(max-width:960px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.tt }}" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#B87333">{{ t.tt.eyebrow }}</span>
+        <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(34px,4.4vw,64px);line-height:0.92">{{ t.tt.name }}</h3>
+        <span style="font-size:17px;line-height:1.55;color:#B9B3AA;max-width:44ch">{{ t.tt.cardText }}</span>
+        <span style="font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.ttLink }}</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Håndbyggede hjul" style="background:#08080A;border-top:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(96px,12vw,200px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(48px,7vw,140px);align-items:center">
+    <div style="aspect-ratio:4/5;overflow:hidden;background:#121214"><img src="img/detail_wheel-1600.webp" srcset="img/detail_wheel-800.webp 800w, img/detail_wheel-1600.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.wheel }}" style="width:100%;height:100%;object-fit:cover;object-position:40% center"></div>
+    <div>
+      <p style="margin:0 0 26px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#B87333">{{ t.wheels.eyebrow }}</p>
+      <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,7.2vw,124px);line-height:0.88;letter-spacing:-0.015em">{{ t.wheels.h2 }}</h2>
+      <p style="margin:32px 0 0;max-width:44ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#D9D4CC;text-wrap:pretty">{{ t.wheels.p }}</p>
+      <div style="margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2E2E33">
+        <div style="padding:26px 16px 0 0;border-right:1px solid #2E2E33">
+          <div style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:108%;font-size:clamp(32px,4.4vw,68px);line-height:1;color:#B87333">8.500 kr</div>
+          <div style="margin-top:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">{{ t.wheels.priceL }}</div>
+        </div>
+        <div style="padding:26px 0 0 20px">
+          <div style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:108%;font-size:clamp(32px,4.4vw,68px);line-height:1">1.260 g</div>
+          <div style="margin-top:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">{{ t.wheels.weightL }}</div>
+        </div>
+      </div>
+      <a href="{{ r.wheels }}" style="display:inline-block;margin-top:44px;font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 28px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649;color:#0B0B0C">{{ t.wheels.link }}</a>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Race action" style="position:relative;height:100svh;min-height:600px;overflow:hidden">
+  <img src="img/race_action-1600.webp" srcset="img/race_action-800.webp 800w, img/race_action-1600.webp 1600w" sizes="100vw" loading="lazy" decoding="async" alt="{{ t.alt.raceAction }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pos.raceAction }}">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(11,11,12,0.82) 0%, rgba(11,11,12,0.25) 40%, rgba(11,11,12,0) 60%, rgba(11,11,12,0.75) 100%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;max-width:1600px;margin:0 auto;padding:clamp(140px,20vh,220px) clamp(20px,4vw,56px) 0">
+    <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(44px,8.5vw,152px);line-height:0.86;letter-spacing:-0.015em;max-width:10ch">{{ t.home.bandH2 }}</h2>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(32px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px">
+    <p style="margin:0;max-width:380px;font-size:17px;line-height:1.55;color:#ECE8E2">{{ t.home.bandP }}</p>
+    <a href="{{ r.racer }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 2px;border-bottom:1px solid #B87333">{{ t.home.racerLink }}</a>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Farver" style="max-width:1600px;margin:0 auto;padding:clamp(96px,12vw,200px) clamp(20px,4vw,56px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px">
+    <div>
+      <p style="margin:0 0 22px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#B87333">{{ t.colors.eyebrow }}</p>
+      <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,8vw,140px);line-height:0.88;letter-spacing:-0.015em">{{ t.colors.h2 }}</h2>
+    </div>
+    <div role="group" aria-label="{{ t.colors.h2 }}" style="display:flex;flex-wrap:wrap;border:1px solid #2E2E33">
+      <sc-for list="{{ swatches }}" as="w" hint-placeholder-count="3">
+        <button onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 18px;border:0;background:{{ w.bg }};color:#ECE8E2;font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase"><span style="width:14px;height:14px;border-radius:50%;background:{{ w.dot }};box-shadow:0 0 0 1px #55555B"></span>{{ w.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position:relative;margin-top:clamp(36px,5vw,72px);aspect-ratio:3/2;background:#121214">
+    <img src="img/g_black-1600.webp" srcset="img/g_black-800.webp 800w, img/g_black-1600.webp 1600w, img/g_black-2400.webp 2400w" sizes="100vw" loading="lazy" decoding="async" alt="{{ t.alt.gravStudio }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ op.black }};transition:opacity .7s ease">
+    <img src="img/g_bordeaux-1600.webp" srcset="img/g_bordeaux-800.webp 800w, img/g_bordeaux-1600.webp 1600w, img/g_bordeaux-2400.webp 2400w" sizes="100vw" loading="lazy" decoding="async" alt="{{ t.alt.bordeaux }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ op.bordeaux }};transition:opacity .7s ease">
+    <img src="img/g_grey-1600.webp" srcset="img/g_grey-800.webp 800w, img/g_grey-1600.webp 1600w, img/g_grey-2400.webp 2400w" sizes="100vw" loading="lazy" decoding="async" alt="{{ t.alt.grey }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ op.grey }};transition:opacity .7s ease">
+  </div>
+  <p style="margin:22px 0 0;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;line-height:1.6">{{ t.colors.note }}</p>
+</section>
+
+<section data-screen-label="Forside · Skov" style="position:relative;height:100svh;min-height:600px;overflow:hidden">
+  <img src="img/l_tt-1600.webp" srcset="img/l_tt-800.webp 800w, img/l_tt-1600.webp 1600w, img/l_tt-2400.webp 2400w" sizes="100vw" loading="lazy" decoding="async" alt="{{ t.alt.ltt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pos.forest }}">
+  <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,11,12,0.94) 0%, rgba(11,11,12,0.45) 36%, rgba(11,11,12,0) 62%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,7vh,88px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+    <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(42px,7.5vw,128px);line-height:0.88;letter-spacing:-0.015em;max-width:11ch">{{ ex.ttBandH }}</h2>
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:370px">
+      <p style="margin:0;font-size:17px;line-height:1.55;color:#ECE8E2">{{ ex.ttBandP }}</p>
+      <a href="{{ r.tt }}" style="align-self:flex-start;font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 2px;border-bottom:1px solid #B87333">{{ t.home.ttLink }}</a>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Forside · Detaljer" style="max-width:1600px;margin:0 auto;padding:clamp(96px,12vw,200px) clamp(20px,4vw,56px)">
+  <h2 style="margin:0 0 clamp(40px,5vw,80px);font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,8vw,140px);line-height:0.88;letter-spacing:-0.015em">{{ t.details.h2 }}</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(36px,3vw,48px) clamp(16px,2vw,28px)">
+    <figure style="margin:0">
+      <div style="aspect-ratio:4/5;overflow:hidden;background:#121214"><img src="img/r_crank-1600.webp" srcset="img/r_crank-800.webp 800w, img/r_crank-1600.webp 1600w, img/r_crank-2400.webp 2400w" sizes="(max-width:700px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.axs }}" style="width:100%;height:100%;object-fit:cover"></div>
+      <figcaption style="padding-top:22px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:26px;line-height:1">SRAM AXS</h3>
+        <span style="font-size:16px;line-height:1.55;color:#B9B3AA">{{ t.details.axs }}</span>
+      </figcaption>
+    </figure>
+    <figure style="margin:0">
+      <div style="aspect-ratio:4/5;overflow:hidden;background:#121214"><img src="img/t_rear-1600.webp" srcset="img/t_rear-800.webp 800w, img/t_rear-1600.webp 1600w, img/t_rear-2400.webp 2400w" sizes="(max-width:700px) 100vw, 50vw" loading="lazy" decoding="async" alt="{{ t.alt.saddle }}" style="width:100%;height:100%;object-fit:cover"></div>
+      <figcaption style="padding-top:22px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:26px;line-height:1">{{ t.details.saddleH }}</h3>
+        <span style="font-size:16px;line-height:1.55;color:#B9B3AA">{{ t.details.saddle }}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+</sc-if>
+
+<!-- PRODUKT: GRAVEL + RACER -->
+<sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="{{ pr.label }}" style="max-width:1600px;margin:0 auto;padding:clamp(124px,11vw,150px) clamp(20px,4vw,56px) clamp(64px,8vw,110px)">
+  <nav aria-label="Breadcrumb" style="display:flex;gap:10px;margin-bottom:22px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83"><a href="{{ r.home }}" style="color:#8F8A83">Spectre-Bike</a><span>/</span><span style="color:#B87333">{{ pr.crumb }}</span></nav>
+  <div style="display:grid;grid-template-columns:{{ prCols }};gap:36px clamp(40px,5vw,88px);align-items:start">
+    <div style="min-width:0">
+      <div onTouchStart="{{ touchStart }}" onTouchEnd="{{ touchEnd }}" style="position:relative;aspect-ratio:3/2;background:#0F0F11;overflow:hidden;touch-action:pan-y">
+        <img src="{{ g.src }}" srcset="{{ g.srcset }}" sizes="(max-width:960px) 100vw, 62vw" fetchpriority="high" decoding="async" alt="{{ g.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{ g.fit }};object-position:{{ g.pos }}">
+        <button onClick="{{ prevImg }}" aria-label="{{ ui.prev }}" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(236,232,226,0.35);background:rgba(11,11,12,0.55);color:#ECE8E2;font-size:18px;cursor:pointer" style-hover="border-color:#B87333;color:#B87333">←</button>
+        <button onClick="{{ nextImg }}" aria-label="{{ ui.next }}" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(236,232,226,0.35);background:rgba(11,11,12,0.55);color:#ECE8E2;font-size:18px;cursor:pointer" style-hover="border-color:#B87333;color:#B87333">→</button>
+        <span style="position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;color:#ECE8E2;background:rgba(11,11,12,0.6);padding:6px 10px">{{ gCount }}</span>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+        <sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="6">
+          <button onClick="{{ th.pick }}" aria-label="{{ th.alt }}" aria-current="{{ th.on }}" style="padding:0;cursor:pointer;aspect-ratio:3/2;overflow:hidden;background:#0F0F11;border:1px solid {{ th.border }};opacity:{{ th.op }};transition:opacity .3s ease" style-hover="opacity:1"><img src="{{ th.src }}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:{{ buyPos }};top:128px;display:flex;flex-direction:column;gap:26px;min-width:0">
+      <div>
+        <p style="margin:0 0 14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#B87333;line-height:1.6">{{ t.byHenrik }}</p>
+        <h1 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(32px,3.4vw,58px);line-height:0.92;letter-spacing:-0.01em">{{ pr.h1 }}</h1>
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px">
+          <span style="font-family:'Archivo';font-style:italic;font-weight:900;font-size:clamp(28px,2.6vw,36px);color:#ECE8E2">{{ pr.price }}</span>
+          <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8F8A83">{{ pr.meta }}</span>
+        </div>
+        <p style="margin:18px 0 0;font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:17px;letter-spacing:0.03em;color:#B87333">{{ ex.dream }}</p>
+        <p style="margin:6px 0 0;font-size:15px;line-height:1.5;color:#B9B3AA">{{ ex.dreamP }}</p>
+      </div>
+      <div style="border-top:1px solid #26262A;padding-top:22px">
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase"><span style="color:#8F8A83">{{ ui.color }}: <span style="color:#ECE8E2">{{ colorName }}</span></span><span style="color:#B87333">{{ colorExtra }}</span></div>
+        <div role="radiogroup" aria-label="{{ ui.color }}" style="display:flex;flex-wrap:wrap;gap:12px">
+          <sc-for list="{{ pswatches }}" as="w" hint-placeholder-count="3">
+            <button role="radio" onClick="{{ w.pick }}" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" style="cursor:pointer;width:48px;height:48px;border-radius:50%;padding:4px;border:1px solid {{ w.ring }};background:transparent"><span style="display:block;width:100%;height:100%;border-radius:50%;background:{{ w.dot }}"></span></button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ pr.colorNote }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:12px 0 0;font-size:14px;color:#8F8A83">{{ pr.colorNote }}</p>
+        </sc-if>
+      </div>
+      <div style="border-top:1px solid #26262A;padding-top:22px">
+        <div style="margin-bottom:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">{{ ui.size }}: <span style="color:#ECE8E2">{{ sizeLabel }}</span></div>
+        <sc-if value="{{ pr.hasSizes }}" hint-placeholder-val="{{ false }}">
+          <div role="radiogroup" aria-label="{{ ui.size }}" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="8">
+              <button role="radio" onClick="{{ z.pick }}" aria-checked="{{ z.on }}" style="cursor:pointer;min-height:48px;border:1px solid {{ z.border }};background:{{ z.bg }};color:{{ z.color }};font-family:'JetBrains Mono';font-size:13px;letter-spacing:0.06em">{{ z.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#8F8A83">{{ pr.sizeNote }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+        <a href="{{ r.contact }}" onClick="{{ pickChip }}" style="text-align:center;font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:19px 20px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649;color:#0B0B0C">{{ ui.bookRide }}</a>
+        <a href="{{ r.contact }}" onClick="{{ pickChip }}" style="text-align:center;font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 20px;border:1px solid #ECE8E2;color:#ECE8E2" style-hover="background:#ECE8E2;color:#0B0B0C">{{ ui.orderYours }}</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding-top:4px">
+        <span style="font-family:'Mrs Saint Delafield',cursive;font-size:44px;line-height:0.9;color:#B87333;flex:none">HS</span>
+        <span style="font-size:14px;line-height:1.45;color:#B9B3AA">{{ t.sig }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ ui.keyNumbers }}" style="border-top:1px solid #1E1E21;border-bottom:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+    <sc-for list="{{ pr.numbers }}" as="n" hint-placeholder-count="4">
+      <div style="padding:clamp(32px,4vw,56px) 20px clamp(32px,4vw,56px) 0;border-bottom:1px solid #1E1E21;display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;font-size:clamp(56px,6.6vw,112px);line-height:0.85;letter-spacing:-0.02em">{{ n.v }}<span style="font-size:0.38em;color:#B87333;margin-left:6px;letter-spacing:0">{{ n.u }}</span></span>
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ n.l }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="max-width:1600px;margin:0 auto;padding:clamp(72px,9vw,140px) clamp(20px,4vw,56px)">
+  <div role="tablist" aria-label="{{ pr.crumb }}" style="display:flex;gap:clamp(20px,3vw,48px);border-bottom:1px solid #26262A;overflow-x:auto;scrollbar-width:none">
+    <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+      <button role="tab" onClick="{{ tb.pick }}" aria-selected="{{ tb.on }}" style="flex:none;cursor:pointer;background:none;border:0;border-bottom:2px solid {{ tb.line }};margin-bottom:-1px;padding:18px 0;min-height:48px;color:{{ tb.color }};font-family:'Archivo';font-style:italic;font-weight:800;font-size:clamp(14px,1.2vw,17px);letter-spacing:0.06em;text-transform:uppercase">{{ tb.label }}</button>
+    </sc-for>
+  </div>
+  <div role="tabpanel" style="padding-top:clamp(40px,5vw,72px)">
+    <sc-if value="{{ tabIs.o }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px clamp(48px,6vw,120px)">
+        <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:0.94">{{ pr.ovH2 }}</h2>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <p style="margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.65;color:#D9D4CC;text-wrap:pretty">{{ pr.p1 }}</p>
+          <p style="margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.65;color:#B9B3AA;text-wrap:pretty">{{ pr.p2 }}</p>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tabIs.s }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px clamp(48px,6vw,120px)">
+        <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:0.94">{{ t.specsH2 }}</h2>
+        <dl style="margin:0;border-top:1px solid #2E2E33">
+          <sc-for list="{{ pr.specs }}" as="s" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.6fr);gap:16px;padding:17px 0;border-bottom:1px solid #26262A"><dt style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;padding-top:3px">{{ s.k }}</dt><dd style="margin:0;font-size:17px;line-height:1.5">{{ s.v }}</dd></div>
+          </sc-for>
+        </dl>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tabIs.g }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px clamp(48px,6vw,120px)">
+        <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:0.94">{{ ui.geoH2 }}</h2>
+        <div>
+          <dl style="margin:0;border-top:1px solid #2E2E33">
+            <sc-for list="{{ geo }}" as="s" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.6fr);gap:16px;padding:17px 0;border-bottom:1px solid #26262A"><dt style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;padding-top:3px">{{ s.k }}</dt><dd style="margin:0;font-size:17px;line-height:1.5">{{ s.v }}</dd></div>
+            </sc-for>
+          </dl>
+          <p style="margin:22px 0 0;font-size:17px;line-height:1.6;color:#B9B3AA;max-width:46ch">{{ pr.geoNote }}</p>
+          <a href="{{ r.contact }}" onClick="{{ pickChip }}" style="display:inline-block;margin-top:22px;font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ ui.fitLink }}</a>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tabIs.w }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px clamp(48px,6vw,120px)">
+        <div>
+          <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(32px,4.4vw,72px);line-height:0.94">{{ t.wheels.h2 }}</h2>
+          <p style="margin:24px 0 0;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#D9D4CC;max-width:44ch">{{ pr.wheelsP }}</p>
+          <a href="{{ r.wheels }}" style="display:inline-block;margin-top:22px;font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.wheels.link }}</a>
+        </div>
+        <dl style="margin:0;border-top:1px solid #2E2E33">
+          <sc-for list="{{ pr.wheelSpecs }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.6fr);gap:16px;padding:17px 0;border-bottom:1px solid #26262A"><dt style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;padding-top:3px">{{ s.k }}</dt><dd style="margin:0;font-size:17px;line-height:1.5">{{ s.v }}</dd></div>
+          </sc-for>
+        </dl>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section data-screen-label="Detaljer" style="max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(72px,9vw,140px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;margin-bottom:clamp(28px,3vw,48px)">
+    <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,7vw,120px);line-height:0.88;letter-spacing:-0.015em">{{ ex.detH }}</h2>
+    <p style="margin:0;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#B87333">{{ detNote }}</p>
+  </div>
+  <div style="display:grid;grid-template-columns:{{ detCols }};gap:clamp(10px,1.2vw,18px)">
+    <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+      <figure style="margin:0;min-width:0">
+        <div style="aspect-ratio:1/1;overflow:hidden;background:#0F0F11"><img src="{{ d.src }}" srcset="{{ d.srcset }}" sizes="(max-width:960px) 50vw, 25vw" loading="lazy" decoding="async" alt="{{ d.alt }}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:{{ d.pos }};transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)"></div>
+        <figcaption style="padding-top:12px;font-family:'JetBrains Mono';font-size:11px;line-height:1.5;letter-spacing:0.1em;text-transform:uppercase;color:#B9B3AA">{{ d.cap }}</figcaption>
+      </figure>
+    </sc-for>
+  </div>
+</section>
+
+<sc-for list="{{ lifes }}" as="lf" hint-placeholder-count="1">
+<section style="position:relative;height:86svh;min-height:560px;overflow:hidden">
+  <img src="{{ lf.src }}" srcset="{{ lf.srcset }}" sizes="100vw" loading="lazy" decoding="async" alt="{{ lf.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ lf.pos }}">
+  <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,11,12,0.94) 0%, rgba(11,11,12,0.4) 38%, rgba(11,11,12,0) 64%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;max-width:1600px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,7vh,80px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px">
+    <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,7vw,120px);line-height:0.88;letter-spacing:-0.015em;max-width:11ch">{{ lf.h }}</h2>
+    <p style="margin:0;max-width:370px;font-size:17px;line-height:1.55;color:#ECE8E2">{{ lf.p }}</p>
+  </div>
+</section>
+</sc-for>
+
+<section style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,4vw,56px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(40px,5vw,72px)">
+    <h2 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(40px,7vw,120px);line-height:0.88;letter-spacing:-0.015em">{{ ui.techH2 }}</h2>
+    <p style="margin:0;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ pr.crumb }}</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(36px,3vw,48px) clamp(16px,1.6vw,24px)">
+    <sc-for list="{{ tech }}" as="m" hint-placeholder-count="4">
+      <figure style="margin:0">
+        <div style="aspect-ratio:1/1;overflow:hidden;background:#121214"><img src="{{ m.src }}" srcset="{{ m.srcset }}" sizes="(max-width:700px) 100vw, 25vw" loading="lazy" decoding="async" alt="{{ m.alt }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }};transform-origin:{{ m.pos }};scale:{{ m.z }};transition:transform 1.2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)"></div>
+        <figcaption style="padding-top:20px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;color:#B87333">{{ m.n }}</span>
+          <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1">{{ m.h }}</h3>
+          <span style="font-size:16px;line-height:1.55;color:#B9B3AA">{{ m.p }}</span>
+        </figcaption>
+      </figure>
+    </sc-for>
+  </div>
+</section>
+
+<section style="background:#08080A;border-top:1px solid #1E1E21;border-bottom:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px clamp(48px,6vw,120px);align-items:end">
+    <blockquote style="margin:0">
+      <p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(34px,5vw,84px);line-height:0.94;letter-spacing:-0.01em;text-wrap:balance">{{ pr.voice }}</p>
+      <footer style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span style="font-family:'Mrs Saint Delafield',cursive;font-size:54px;line-height:0.9;color:#B87333">Henrik Svarre</span><span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ pr.voiceCtx }}</span></footer>
+    </blockquote>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p style="margin:0;font-size:18px;line-height:1.6;color:#B9B3AA;max-width:42ch">{{ t.home.henrikP1 }}</p>
+      <a href="{{ r.henrik }}" style="align-self:flex-start;font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 2px;border-bottom:1px solid #B87333">{{ t.home.henrikLink }}</a>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px)">
+  <h2 style="margin:0 0 clamp(32px,4vw,56px);font-family:'JetBrains Mono';font-weight:500;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#8F8A83">{{ ui.alsoH2 }}</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
+    <sc-for list="{{ also }}" as="b" hint-placeholder-count="3">
+      <a href="{{ b.href }}" style="display:flex;flex-direction:column;gap:14px;color:#ECE8E2">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid #26262A;padding-top:14px"><span style="font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1">{{ b.name }}</span><span style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:16px;color:#B87333;white-space:nowrap">{{ b.price }}</span></div>
+        <span style="font-size:15px;color:#B9B3AA;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:5px">{{ b.link }}</span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<sc-if value="{{ stickyBar }}" hint-placeholder-val="{{ false }}">
+  <div style="height:84px"></div>
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(11,11,12,0.97);border-top:1px solid #2E2E33;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <span style="font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:16px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pr.crumb }}</span>
+      <span style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:15px;color:#B87333">{{ pr.price }}</span>
+    </div>
+    <div style="display:flex;gap:8px;flex:none">
+      <a href="{{ r.contact }}" onClick="{{ pickChip }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;padding:15px 14px;border:1px solid #ECE8E2;color:#ECE8E2">{{ ui.orderYours }}</a>
+      <a href="{{ r.contact }}" onClick="{{ pickChip }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;padding:16px 14px;background:#B87333;color:#0B0B0C">{{ ui.bookRide }}</a>
+    </div>
+  </div>
+</sc-if>
+</sc-if>
+
+<!-- HJUL -->
+<sc-if value="{{ p.wheels }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Hjul" style="max-width:1600px;margin:0 auto;padding:clamp(150px,18vw,240px) clamp(20px,4vw,56px) clamp(80px,10vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(48px,7vw,140px);align-items:center">
+  <div>
+    <p style="margin:0 0 22px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#B87333">{{ t.wheels.eyebrow }}</p>
+    <h1 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(38px,6.6vw,116px);line-height:0.88;letter-spacing:-0.015em">{{ t.wheels.h1 }}</h1>
+    <p style="margin:32px 0 0;max-width:44ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#D9D4CC;text-wrap:pretty">{{ t.wheels.p }}</p>
+    <div style="margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2E2E33">
+      <div style="padding:26px 16px 0 0;border-right:1px solid #2E2E33">
+        <div style="font-family:'Archivo';font-style:italic;font-weight:900;font-size:clamp(32px,4.4vw,68px);line-height:1;color:#B87333">8.500 kr</div>
+        <div style="margin-top:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">{{ t.wheels.priceL }}</div>
+      </div>
+      <div style="padding:26px 0 0 20px">
+        <div style="font-family:'Archivo';font-style:italic;font-weight:900;font-size:clamp(32px,4.4vw,68px);line-height:1">1.260 g</div>
+        <div style="margin-top:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">{{ t.wheels.weightL }}</div>
+      </div>
+    </div>
+  </div>
+  <div style="aspect-ratio:4/5;overflow:hidden;background:#121214"><img src="uploads/spectre-detail_wheel.jpg" srcset="img/detail_wheel-800.webp 800w, img/detail_wheel-1600.webp 1600w" sizes="(max-width:960px) 100vw, 50vw" fetchpriority="high" decoding="async" alt="{{ t.alt.wheel }}" style="width:100%;height:100%;object-fit:cover;object-position:40% center"></div>
+</section>
+<section style="border-top:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,4vw,56px)">
+    <h2 style="margin:0 0 clamp(40px,5vw,72px);font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(34px,5vw,84px);line-height:0.92">{{ t.wheels.onBikesH2 }}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px">
+      <div>
+        <h3 style="margin:0 0 18px;font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:30px">{{ t.wheels.gravelH3 }}</h3>
+        <dl style="margin:0;border-top:1px solid #2E2E33">
+          <sc-for list="{{ t.wheels.gravelSpecs }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:16px 0;border-bottom:1px solid #26262A"><dt style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;padding-top:3px">{{ s.k }}</dt><dd style="margin:0;font-size:17px">{{ s.v }}</dd></div>
+          </sc-for>
+        </dl>
+        <a href="{{ r.gravel }}" style="display:inline-block;margin-top:22px;font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.gravelLink }}</a>
+      </div>
+      <div>
+        <h3 style="margin:0 0 18px;font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:30px">{{ t.wheels.racerH3 }}</h3>
+        <dl style="margin:0;border-top:1px solid #2E2E33">
+          <sc-for list="{{ t.wheels.racerSpecs }}" as="s" hint-placeholder-count="2">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:16px 0;border-bottom:1px solid #26262A"><dt style="font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83;padding-top:3px">{{ s.k }}</dt><dd style="margin:0;font-size:17px">{{ s.v }}</dd></div>
+          </sc-for>
+        </dl>
+        <a href="{{ r.racer }}" style="display:inline-block;margin-top:22px;font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.racerLink }}</a>
+      </div>
+    </div>
+    <a href="{{ r.contact }}" style="display:inline-block;margin-top:clamp(56px,7vw,100px);font-family:'Archivo';font-style:italic;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:20px 32px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649;color:#0B0B0C">{{ t.wheels.cta }}</a>
+  </div>
+</section>
+</sc-if>
+
+<!-- HENRIK -->
+<sc-if value="{{ p.henrik }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Henrik Svarre" style="max-width:1600px;margin:0 auto;padding:clamp(150px,18vw,240px) clamp(20px,4vw,56px) clamp(80px,10vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(48px,7vw,140px);align-items:end">
+  <div style="aspect-ratio:585/595;overflow:hidden;background:#121214"><img src="img/henrik-tt-800.webp" fetchpriority="high" decoding="async" width="585" height="595" alt="{{ t.alt.henrik }}" style="width:100%;height:100%;object-fit:cover"></div>
+  <div>
+    <p style="margin:0 0 22px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#B87333">{{ t.henrikRole }}</p>
+    <h1 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(40px,7vw,124px);line-height:0.88;letter-spacing:-0.015em">{{ t.henrik.h1 }}</h1>
+    <p style="margin:32px 0 0;max-width:46ch;font-size:clamp(17px,1.3vw,20px);line-height:1.65;color:#D9D4CC;text-wrap:pretty">{{ t.henrik.p1 }}</p>
+    <p style="margin:18px 0 0;max-width:46ch;font-size:clamp(17px,1.3vw,20px);line-height:1.65;color:#B9B3AA;text-wrap:pretty">{{ t.henrik.p2 }}</p>
+    <div style="margin-top:36px;font-family:'Mrs Saint Delafield',cursive;font-size:64px;line-height:0.9;color:#B87333">Henrik Svarre</div>
+  </div>
+</section>
+<section style="border-top:1px solid #1E1E21;border-bottom:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px)">
+    <h2 style="margin:0 0 40px;font-family:'JetBrains Mono';font-weight:500;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#8F8A83">{{ t.henrik.resultsH2 }}</h2>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-bottom:clamp(36px,5vw,64px)"><span style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(48px,7vw,112px);line-height:0.9;color:#B87333">{{ hen.headline }}</span><span style="font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#B9B3AA">{{ hen.sub }}</span></div>
+    <ol style="list-style:none;margin:0;padding:0;border-top:1px solid #2E2E33">
+      <sc-for list="{{ hen.items }}" as="it" hint-placeholder-count="7">
+        <li style="display:grid;grid-template-columns:minmax(72px,0.22fr) minmax(0,1fr);gap:12px clamp(20px,4vw,64px);padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid #26262A;align-items:baseline">
+          <span style="font-family:'Archivo';font-style:italic;font-weight:900;font-size:clamp(26px,2.8vw,42px);line-height:1;color:{{ it.c }}">{{ it.y }}</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ it.r }}" as="x" hint-placeholder-count="1"><span style="font-size:clamp(17px,1.4vw,21px);line-height:1.45;color:#ECE8E2">{{ x.t }}</span></sc-for>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+</section>
+<section style="max-width:1600px;margin:0 auto;padding:clamp(96px,12vw,200px) clamp(20px,4vw,56px)">
+  <blockquote style="margin:0">
+    <p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(38px,7vw,124px);line-height:0.9;letter-spacing:-0.015em;max-width:13ch">“{{ t.quote }}”</p>
+    <footer style="margin-top:24px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8F8A83">{{ t.quoteCtx }}</footer>
+  </blockquote>
+  <div style="margin-top:clamp(56px,7vw,100px);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center">
+    <a href="{{ r.contact }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:20px 32px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649;color:#0B0B0C">{{ t.henrik.cta }}</a>
+    <a href="{{ r.racer }}" style="font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.racerLink }}</a>
+    <a href="{{ r.tt }}" style="font-size:16px;color:#D9D4CC;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ t.home.ttLink }}</a>
+  </div>
+</section>
+</sc-if>
+
+<!-- KONTAKT -->
+<sc-if value="{{ p.contact }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Kontakt" style="max-width:1600px;margin:0 auto;padding:clamp(150px,18vw,240px) clamp(20px,4vw,56px) clamp(80px,10vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px clamp(56px,6vw,120px)">
+  <div>
+    <p style="margin:0 0 22px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#B87333">{{ t.footAddr }}</p>
+    <h1 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(38px,6.6vw,116px);line-height:0.88;letter-spacing:-0.015em">{{ t.contact.h1 }}</h1>
+    <p style="margin:32px 0 0;max-width:40ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#D9D4CC;text-wrap:pretty">{{ t.contact.p }}</p>
+    <div style="margin-top:32px;display:flex;flex-direction:column;gap:14px">
+      <a href="{{ telHref }}" style="font-family:'Archivo';font-style:italic;font-weight:900;font-size:clamp(30px,3vw,44px);line-height:1;color:#B87333">{{ phone }}</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="{{ telHref }}" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 20px;border:1px solid #B87333;color:#B87333" style-hover="background:#B87333;color:#0B0B0C">{{ t.callLabel }}</a>
+        <a href="{{ waHref }}" target="_blank" rel="noopener" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 20px;border:1px solid #3A3A40;color:#ECE8E2" style-hover="border-color:#ECE8E2">WhatsApp</a>
+      </div>
+      <a href="{{ mailHref }}" style="font-size:18px;color:#ECE8E2;text-decoration:underline;text-decoration-color:#B87333;text-underline-offset:6px">{{ email }}</a>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:#B9B3AA">{{ locLine }}</p>
+    </div>
+    <div style="margin-top:40px;display:flex;align-items:center;gap:18px">
+      <span style="font-family:'Mrs Saint Delafield',cursive;font-size:54px;line-height:0.9;color:#B87333;flex:none">Henrik Svarre</span>
+      <span style="font-size:16px;line-height:1.5;color:#B9B3AA">{{ t.sig }}</span>
+    </div>
+  </div>
+  <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:26px">
+      <label style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83">{{ t.contact.name }}
+        <input required="" name="name" autocomplete="name" style="background:transparent;border:0;border-bottom:1px solid #3A3A40;color:#ECE8E2;font-family:'Archivo';font-size:20px;padding:10px 0;outline:none;border-radius:0;letter-spacing:0;text-transform:none" style-focus="border-bottom-color:#B87333">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83">{{ t.contact.email }}
+        <input required="" type="email" name="email" autocomplete="email" style="background:transparent;border:0;border-bottom:1px solid #3A3A40;color:#ECE8E2;font-family:'Archivo';font-size:20px;padding:10px 0;outline:none;border-radius:0;letter-spacing:0;text-transform:none" style-focus="border-bottom-color:#B87333">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83">{{ t.contact.phone }}
+        <input type="tel" name="phone" autocomplete="tel" style="background:transparent;border:0;border-bottom:1px solid #3A3A40;color:#ECE8E2;font-family:'Archivo';font-size:20px;padding:10px 0;outline:none;border-radius:0;letter-spacing:0;text-transform:none" style-focus="border-bottom-color:#B87333">
+      </label>
+      <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+        <legend style="padding:0;margin-bottom:14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83">{{ t.contact.interest }}</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="cursor:pointer;min-height:48px;padding:12px 18px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-family:'Archivo';font-style:italic;font-weight:800;font-size:14px;letter-spacing:0.06em;text-transform:uppercase">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </fieldset>
+      <label style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83">{{ t.contact.msg }}
+        <textarea name="message" rows="3" style="background:transparent;border:0;border-bottom:1px solid #3A3A40;color:#ECE8E2;font-family:'Archivo';font-size:18px;padding:10px 0;outline:none;resize:vertical;border-radius:0;letter-spacing:0;text-transform:none" style-focus="border-bottom-color:#B87333"></textarea>
+      </label>
+      <button type="submit" style="align-self:flex-start;cursor:pointer;border:0;font-family:'Archivo';font-style:italic;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:20px 34px;background:#B87333;color:#0B0B0C" style-hover="background:#CB8649">{{ t.contact.send }}</button>
+    </form>
+  </sc-if>
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="display:flex;flex-direction:column;justify-content:center;gap:18px;border-top:1px solid #B87333;padding-top:40px">
+      <span style="font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(34px,4vw,56px);line-height:0.95">{{ t.contact.thanksH }}</span>
+      <span style="font-size:18px;line-height:1.6;color:#B9B3AA">{{ t.contact.thanksP }}</span>
+      <span style="font-family:'Mrs Saint Delafield',cursive;font-size:54px;line-height:1;color:#B87333">Henrik Svarre</span>
+    </div>
+  </sc-if>
+</section>
+<section style="border-top:1px solid #1E1E21">
+  <div style="max-width:1100px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(20px,4vw,56px)">
+    <h2 style="margin:0 0 clamp(32px,4vw,56px);font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(34px,5vw,84px);line-height:0.92">{{ t.contact.faqH2 }}</h2>
+    <div style="border-top:1px solid #2E2E33">
+      <sc-for list="{{ t.faq }}" as="f" hint-placeholder-count="5">
+        <details style="border-bottom:1px solid #2E2E33">
+          <summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;min-height:48px">
+            <h3 style="margin:0;font-family:'Archivo';font-style:italic;font-weight:800;font-size:clamp(19px,1.8vw,24px);text-transform:uppercase;line-height:1.2">{{ f.q }}</h3>
+            <span class="faq-plus" style="flex:none;font-family:'JetBrains Mono';font-size:24px;color:#B87333;transition:transform .3s ease">+</span>
+          </summary>
+          <p style="margin:0 0 26px;max-width:60ch;font-size:17px;line-height:1.6;color:#B9B3AA">{{ f.a }}</p>
+        </details>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+</main>
+
+<footer style="border-top:1px solid #1E1E21">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px) 32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(56px,7vw,96px)">
+      <p style="margin:0;font-family:'Archivo';font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.6vw,36px);line-height:1.05;max-width:20ch">{{ t.byHenrik }}</p>
+      <span style="font-family:'Mrs Saint Delafield',cursive;font-size:clamp(52px,6vw,80px);line-height:0.9;color:#B87333">Henrik Svarre</span>
+    </div>
+    <nav aria-label="Footer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:36px;font-size:15px;line-height:2.1;color:#B9B3AA">
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83;margin-bottom:10px">{{ t.footBikes }}</span>
+        <a href="{{ r.gravel }}" style="color:#B9B3AA">{{ t.footGravel }}</a><a href="{{ r.racer }}" style="color:#B9B3AA">{{ t.footRacer }}</a><a href="{{ r.tt }}" style="color:#B9B3AA">{{ t.footTT }}</a><a href="{{ r.wheels }}" style="color:#B9B3AA">{{ t.footWheels }}</a>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83;margin-bottom:10px">Spectre-Bike</span>
+        <a href="{{ r.henrik }}" style="color:#B9B3AA">Henrik Svarre</a><a href="{{ r.contact }}" style="color:#B9B3AA">{{ t.footContact }}</a>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83;margin-bottom:10px">{{ t.footVisit }}</span>
+        <address style="font-style:normal;display:flex;flex-direction:column"><span>{{ locLine }}</span><a href="{{ telHref }}" style="color:#B9B3AA">{{ phone }}</a><a href="{{ mailHref }}" style="color:#B9B3AA">{{ email }}</a></address>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8F8A83;margin-bottom:10px">{{ t.footFollow }}</span>
+        <a href="{{ fbHref }}" rel="noopener" target="_blank" style="color:#B9B3AA">Facebook</a><a href="{{ waHref }}" rel="noopener" target="_blank" style="color:#B9B3AA">WhatsApp</a>
+      </div>
+    </nav>
+    <div aria-hidden="true" style="margin-top:clamp(56px,8vw,110px);font-family:'Archivo';font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(64px,20vw,370px);line-height:0.78;letter-spacing:-0.03em;color:#B87333;white-space:nowrap">Spectre</div>
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8F8A83">
+      <span>© 2026 Spectre-Bike</span><span>{{ t.footMade }}</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Gravel&quot;,&quot;Race&quot;],&quot;default&quot;:&quot;Gravel&quot;,&quot;tsType&quot;:&quot;'Gravel'|'Race'&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;showSignatureBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;siteUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.spectre-bike.dk&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Go-live&quot;},&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+45 28 69 23 55&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Go-live&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;info@spectre-bike.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Go-live&quot;},&quot;facebookUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.facebook.com/SpectreBike/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Go-live&quot;}}">
+const SLUGS = {
+  da: { home: '', gravel: 'gravel', racer: 'racer', tt: 'enkeltstart', wheels: 'hjul', henrik: 'henrik-svarre', contact: 'kontakt' },
+  en: { home: 'en', gravel: 'en/gravel', racer: 'en/road', tt: 'en/time-trial', wheels: 'en/wheels', henrik: 'en/henrik-svarre', contact: 'en/contact' }
+};
+const S = (k, v) => ({ k, v });
+const COPY = {
+  da: {
+    sig: 'Personlig professionel service af Henrik Svarre',
+    byHenrik: 'Udviklet, kørt og håndbygget af Henrik Svarre',
+    book: 'Book tid', navHome: 'Forside', callLabel: 'Ring til Henrik', menu: 'Menu', close: 'Luk',
+    racerName: 'Racer',
+    nav: { gravel: 'Gravel', racer: 'Racer', tt: 'Enkeltstart', wheels: 'Hjul', henrik: 'Henrik' },
+    statsLabel: 'Henrik Svarres resultater',
+    stats: [
+      { v: 'DM-guld', l: 'Mindst 4 danske mesterskaber', c: '#B87333' },
+      { v: 'VM', l: 'Placeringer ved verdensmesterskaber', c: '#ECE8E2' },
+      { v: '100 %', l: 'Håndbyggede hjul', c: '#ECE8E2' },
+      { v: '1 mand', l: 'Fra måling til færdig cykel', c: '#ECE8E2' }
+    ],
+    quote: 'Den bedste cykel jeg har haft, ever.',
+    quoteCtx: 'Henrik Svarre om Spectre Racer',
+    henrikRole: 'Danmarksmester · VM-rytter · Grundlægger',
+    specsH2: 'Specifikationer',
+    home: {
+      h1: 'Carbon gravelcykel og racercykel med håndbyggede hjul · Udviklet, kørt og håndbygget af Henrik Svarre',
+      gravL1: 'Bygget til', gravL2: 'det ubanede', raceL1: 'Født', raceL2: 'til fart',
+      heroText: 'Et lille dansk cykelmærke med én mand bag. Henrik Svarre har vundet DM og kørt VM. Nu bygger han din cykel i hånden i Hvidovre.',
+      ctaGravel: 'Gravel', ctaRacer: 'Racer',
+      henrikH2: 'Én mand. Ét værksted.',
+      henrikLink: 'Mød Henrik Svarre',
+      henrikP1: 'Hos Spectre handler du direkte med Henrik. Han tager imod dig i cykelforretningen i Hvidovre, finder din størrelse, sætter cyklen op og står bag den, når du har kørt de første tusind kilometer.',
+      henrikP2: 'Vi bygger custom cykler til ryttere fra København og resten af landet. Ingen maskinbyggede hjul, ingen genveje. Åbent efter aftale.',
+      modelsH2: 'Modellerne', modelsNote: 'Alle med håndbyggede hjul',
+      gravelLink: 'Se den carbon gravelcykel', racerLink: 'Se racercyklen i carbon', ttLink: 'Enkeltstartscykel og triathloncykel',
+      bandH2: 'Kørt af en mester', bandP: 'Henriks egen racercykel. 6,7 kg uden pedaler, SRAM Force AXS og SRAM Red E1.',
+      forestH2: 'Grus. Tåge. Morgen.', forestP: 'En let gravelcykel på 7,5 kg, bygget til danske skovveje og lange dage på grus.'
+    },
+    colors: { eyebrow: 'Gravel · farver', h2: 'Vælg din farve', note: 'Sort/kobber er standard · Bordeaux og grafit +1.000 kr', black: 'Sort/kobber', bordeaux: 'Bordeaux', grey: 'Grafit' },
+    details: { h2: 'Detaljerne', axs: 'Trådløs elektronisk gearing. Rene linjer og præcise skift i alt slags vejr.', saddleH: '3D-printet sadel', saddle: 'Gitterstruktur, der fordeler trykket på lange dage.' },
+    wheels: {
+      eyebrow: 'Håndbyggede hjul', h2: 'Ingen maskin\u00ADbyggede hjul',
+      h1: 'Håndbyggede hjul: carbon hjulsæt af John E.',
+      p: 'Alle Spectre-hjul er håndbygget med eget navsæt af Danmarks bedste hjulbygger, den legendariske John E. Ingen maskinbyggede hjul, hverken på cyklerne eller som løse hjulsæt.',
+      priceL: 'Carbon hjulsæt', weightL: 'Vægt pr. sæt', link: 'Læs om de håndbyggede hjul', cta: 'Bestil et håndbygget hjulsæt',
+      onBikesH2: 'Hjulene på cyklerne', gravelH3: 'Gravel', racerH3: 'Racer',
+      gravelSpecs: [S('Vægt', '1.430 g'), S('Profil', '45 mm'), S('Bredde', '36 mm udv. / 30 mm indv.'), S('Eger', '24 / 24')],
+      racerSpecs: [S('Fælg', 'Carbon, håndbygget'), S('Bredde', '34 mm / 23 mm indvendig')]
+    },
+    gravel: {
+      h1: 'Spectre Gravel: carbon gravel\u00ADcykel',
+      meta: '7,5 kg · SRAM Force AXS 1×12',
+      h2: 'Bygget til grus, skov og lange dage',
+      p1: 'Spectre Gravel er en let gravelcykel på 7,5 kg med carbonstel, elektronisk SRAM AXS-gearing og håndbyggede carbonhjul. En gravel cykel til ryttere, der vil hurtigt frem, også når asfalten slutter.',
+      p2: 'Henrik har udviklet og kørt cyklen selv, og han bygger hver eneste i hånden i Hvidovre.',
+      specs: [S('Pris', '39.000 kr'), S('Vægt', '7,5 kg'), S('Gear', 'SRAM Force AXS 1×12, elektronisk'), S('Hjul', 'Håndbyggede carbonhjul, 1.430 g'), S('Fælgprofil', '45 mm'), S('Fælgbredde', '36 mm udvendig / 30 mm indvendig'), S('Eger', '24 / 24'), S('Farver', 'Sort/kobber · Bordeaux og grafit +1.000 kr')],
+      wheelsP: 'Hjulene er håndbygget af John E. med eget navsæt: et carbon hjulsæt til gravel på 1.430 g med 45 mm profil og 30 mm indvendig bredde.',
+      fieldH: 'Hjemme på grus', cta: 'Book en prøvetur på gravelcyklen'
+    },
+    racer: {
+      h1: 'Spectre Racer: racercykel i carbon',
+      meta: '6,7 kg uden pedaler · SRAM Force AXS + Red E1',
+      p1: 'Spectre Racer er Henriks egen cykel. En racercykel i carbon på 6,7 kg uden pedaler, med SRAM Force AXS 1×12 elektronisk gearing og SRAM Red E1-kranksæt med aero klinge.',
+      p2: 'Stellet er bygget til SRAM UDH-dropout, så en reservedel fås i hele verden for 100 kr. Størrelse 44-58 cm, bygges efter dine mål.',
+      specs: [S('Pris', '45.000 kr'), S('Vægt', '6,7 kg uden pedaler'), S('Gear', 'SRAM Force AXS 1×12, elektronisk'), S('Kranksæt', 'SRAM Red E1 med aero klinge'), S('Hjul', 'Håndbyggede carbonfælge, 34 mm brede / 23 mm indvendig'), S('Dæk', 'Continental GP5000, 28 mm'), S('Sadel', '3D-printet'), S('Dropout', 'SRAM UDH, reservedel fås i hele verden for 100 kr'), S('Størrelser', '44-58 cm, bygges efter dine mål')],
+      wheelsP: 'Racerens carbonfælge er 34 mm brede med 23 mm indvendig bredde, håndbygget af John E. med eget navsæt.',
+      cta: 'Book en prøvetur på racercyklen'
+    },
+    tt: {
+      eyebrow: 'Specialbygning', name: 'Enkeltstart & triathlon',
+      h1: 'Enkeltstarts\u00ADcykel og triathlon\u00ADcykel',
+      meta: 'Bygget på bestilling',
+      cardText: 'En enkeltstartscykel eller triathloncykel bygget på bestilling til din position og dit løb.',
+      h2: 'Bygget til dig og uret',
+      p1: 'Spectre Enkeltstart bygges på bestilling til enkeltstart og triathlon. Henrik har selv kørt mod uret i konkurrence og sætter cyklen op efter din position.',
+      p2: 'Som alle Spectre-cykler kører den på håndbyggede hjul.',
+      caption: 'Henrik Svarre i enkeltstart', cta: 'Kontakt Henrik om en specialbygning'
+    },
+    henrik: {
+      h1: 'Henrik Svarre: manden bag Spectre',
+      p1: 'Henrik Svarre er en af Danmarks kendte cykelprofiler. Han har vundet DM-guld og kørt VM.',
+      p2: 'Spectre er hans eget mærke. Hver cykel er udviklet, kørt og håndbygget af Henrik, og når du handler, er det ham, du taler med.',
+      resultsH2: 'Resultater', r1: 'DM-guld', r1t: 'Danmarksmester', r2: 'VM', r2t: 'Placeringer ved verdensmesterskaber',
+      cta: 'Book tid hos Henrik'
+    },
+    contact: {
+      h1: 'Kontakt og book tid: cykelforretning i Hvidovre',
+      p: 'Butikken har åbent efter aftale. Book en tid, så står Henrik klar med cyklen, og du kan prøve den.',
+      name: 'Navn', email: 'E-mail', phone: 'Telefon (valgfri)', interest: 'Jeg er interesseret i', msg: 'Besked (valgfri)', send: 'Send forespørgsel',
+      thanksH: 'Tak. Vi ses i Hvidovre.', thanksP: 'Henrik vender tilbage for at aftale en tid.',
+      faqH2: 'Ofte stillede spørgsmål',
+      chips: ['Gravel', 'Racer', 'Enkeltstart', 'Hjulsæt']
+    },
+    faq: [
+      { q: 'Kan jeg prøve cyklen?', a: 'Ja. Book en tid, så kan du prøve cyklen i Hvidovre.' },
+      { q: 'Kan jeg vælge farve?', a: 'Ja. Andre farver koster +1.000 kr.' },
+      { q: 'Hvem bygger hjulene?', a: 'Alle hjul er håndbygget med eget navsæt af John E., Danmarks bedste hjulbygger.' },
+      { q: 'Hvilke størrelser findes?', a: 'Racercyklen fås i 44-58 cm og bygges efter dine mål.' },
+      { q: 'Hvor ligger I?', a: 'Hvidovre - åbent efter aftale.' }
+    ],
+    byAppt: 'Åbent efter aftale', footAddr: 'Hvidovre · Åbent efter aftale',
+    footBikes: 'Cykler', footGravel: 'Carbon gravelcykel', footRacer: 'Racercykel i carbon', footTT: 'Enkeltstart & triathlon', footWheels: 'Håndbyggede hjul',
+    footContact: 'Kontakt & book tid', footVisit: 'Besøg', footFollow: 'Følg', footMade: 'Håndbygget i Hvidovre',
+    alt: {
+      gravAction: 'Rytter på Spectre carbon gravelcykel i mat sort med kobberlogo på mudret skovvej om efteråret',
+      raceAction: 'Rytter på Spectre racercykel i carbon i høj fart på kystvej ved solnedgang',
+      gravStudio: 'Spectre carbon gravelcykel i mat sort med kobberlogo, SRAM Force AXS og håndbyggede hjul',
+      raceStudio: 'Spectre racercykel i mat sort carbon med kobberlogo, SRAM Force AXS og Red E1-kranksæt',
+      bordeaux: 'Spectre carbon gravelcykel i bordeaux med kobberlogo, SRAM AXS',
+      grey: 'Spectre carbon gravelcykel i sort og grå med hvidt logo, SRAM AXS',
+      tt: 'Spectre enkeltstartscykel og triathloncykel i mat sort med aerobøjle og integrerede flasker',
+      wheel: 'Håndbygget Spectre carbonhjul med eget navsæt og eger, bygget af John E.',
+      axs: 'SRAM AXS trådløst bagskifter og kassette på Spectre gravelcykel i bordeaux',
+      saddle: '3D-printet sadel og carbon sadelpind på Spectre-stel i sort og grå',
+      forest: 'Spectre carbon gravelcykel i bordeaux lænet op ad et træ på skovvej i morgenlys',
+      henrik: 'Henrik Svarre i enkeltstart på tidskørselscykel under løb'
+    }
+  },
+  en: {
+    sig: 'Personal, professional service by Henrik Svarre',
+    byHenrik: 'Designed, raced and hand-built by Henrik Svarre',
+    book: 'Book a visit', navHome: 'Home', callLabel: 'Call Henrik', menu: 'Menu', close: 'Close',
+    racerName: 'Road',
+    nav: { gravel: 'Gravel', racer: 'Road', tt: 'Time trial', wheels: 'Wheels', henrik: 'Henrik' },
+    statsLabel: 'Henrik Svarre’s results',
+    stats: [
+      { v: 'National titles', l: 'At least 4 Danish championships', c: '#B87333' },
+      { v: 'Worlds', l: 'World Championship results', c: '#ECE8E2' },
+      { v: '100 %', l: 'Hand-built wheels', c: '#ECE8E2' },
+      { v: 'One man', l: 'From fitting to finished bike', c: '#ECE8E2' }
+    ],
+    quote: 'The best bike I’ve ever had. Ever.',
+    quoteCtx: 'Henrik Svarre on the Spectre Road',
+    henrikRole: 'Danish champion · World Championship rider · Founder',
+    specsH2: 'Specifications',
+    home: {
+      h1: 'Carbon gravel and road bikes on hand-built wheels · Hand-built in Denmark by Henrik Svarre',
+      gravL1: 'Made for', gravL2: 'the unpaved', raceL1: 'Born', raceL2: 'for speed',
+      heroText: 'A small Danish marque with one man behind it. Henrik Svarre won the national title and raced the Worlds. Now he builds your bike by hand.',
+      ctaGravel: 'Gravel', ctaRacer: 'Road',
+      henrikH2: 'One man. One workshop.',
+      henrikLink: 'Meet Henrik Svarre',
+      henrikP1: 'At Spectre you deal with Henrik directly. He welcomes you to the workshop in Hvidovre, finds your size, sets up the bike and stays with you long after your first thousand kilometres.',
+      henrikP2: 'Custom bikes for riders from Copenhagen and beyond. No machine-built wheels, no shortcuts. Visits by appointment.',
+      modelsH2: 'The bikes', modelsNote: 'Every one on hand-built wheels',
+      gravelLink: 'Explore the carbon gravel bike', racerLink: 'Explore the carbon road bike', ttLink: 'Time trial and triathlon bikes',
+      bandH2: 'Ridden by a champion', bandP: 'Henrik’s own road bike. 6.7 kg without pedals, SRAM Force AXS and SRAM Red E1.',
+      forestH2: 'Gravel. Fog. Dawn.', forestP: 'A light 7.5 kg gravel bike, built for forest tracks and long days off the tarmac.'
+    },
+    colors: { eyebrow: 'Gravel · colours', h2: 'Choose your colour', note: 'Black/copper as standard · Bordeaux and graphite +1,000 DKK', black: 'Black/copper', bordeaux: 'Bordeaux', grey: 'Graphite' },
+    details: { h2: 'The details', axs: 'Wireless electronic shifting. Clean lines and precise shifts in any weather.', saddleH: '3D-printed saddle', saddle: 'A lattice structure that spreads pressure over long days.' },
+    wheels: {
+      eyebrow: 'Hand-built wheels', h2: 'No machine-built wheels',
+      h1: 'Hand-built wheels: carbon wheelsets by John E.',
+      p: 'Every Spectre wheel is hand-built around our own hubs by Denmark’s finest wheelbuilder, the legendary John E. No machine-built wheels, on our bikes or sold on their own.',
+      priceL: 'Carbon wheelset', weightL: 'Weight per set', link: 'About the hand-built wheels', cta: 'Order a hand-built wheelset',
+      onBikesH2: 'Wheels on the bikes', gravelH3: 'Gravel', racerH3: 'Road',
+      gravelSpecs: [S('Weight', '1,430 g'), S('Depth', '45 mm'), S('Width', '36 mm external / 30 mm internal'), S('Spokes', '24 / 24')],
+      racerSpecs: [S('Rim', 'Carbon, hand-built'), S('Width', '34 mm / 23 mm internal')]
+    },
+    gravel: {
+      h1: 'Spectre Gravel: carbon gravel bike',
+      meta: '7.5 kg · SRAM Force AXS 1×12',
+      h2: 'Built for gravel, forest and long days',
+      p1: 'Spectre Gravel is a light 7.5 kg carbon gravel bike with electronic SRAM AXS shifting and hand-built carbon wheels. For riders who want to keep their speed when the tarmac ends.',
+      p2: 'Henrik developed it, raced it, and builds every one by hand in Hvidovre, Denmark.',
+      specs: [S('Price', '39,000 DKK'), S('Weight', '7.5 kg'), S('Groupset', 'SRAM Force AXS 1×12, electronic'), S('Wheels', 'Hand-built carbon, 1,430 g'), S('Rim depth', '45 mm'), S('Rim width', '36 mm external / 30 mm internal'), S('Spokes', '24 / 24'), S('Colours', 'Black/copper · Bordeaux and graphite +1,000 DKK')],
+      wheelsP: 'Hand-built by John E. around our own hubs: a 1,430 g carbon gravel wheelset with a 45 mm profile and 30 mm internal width.',
+      fieldH: 'At home on gravel', cta: 'Book a test ride on the gravel bike'
+    },
+    racer: {
+      h1: 'Spectre Road: carbon road bike',
+      meta: '6.7 kg without pedals · SRAM Force AXS + Red E1',
+      p1: 'The Spectre Road is Henrik’s own bike. A carbon road bike at 6.7 kg without pedals, with SRAM Force AXS 1×12 electronic shifting and a SRAM Red E1 crankset with aero chainring.',
+      p2: 'The frame takes a SRAM UDH dropout, so a replacement is available worldwide for about 100 DKK. Sizes 44-58 cm, built to your measurements.',
+      specs: [S('Price', '45,000 DKK'), S('Weight', '6.7 kg without pedals'), S('Groupset', 'SRAM Force AXS 1×12, electronic'), S('Crankset', 'SRAM Red E1 with aero chainring'), S('Wheels', 'Hand-built carbon, 34 mm wide / 23 mm internal'), S('Tyres', 'Continental GP5000, 28 mm'), S('Saddle', '3D-printed'), S('Dropout', 'SRAM UDH, replacement available worldwide for 100 DKK'), S('Sizes', '44-58 cm, built to your measurements')],
+      wheelsP: 'The road rims are 34 mm wide with a 23 mm internal width, hand-built by John E. around our own hubs.',
+      cta: 'Book a test ride on the road bike'
+    },
+    tt: {
+      eyebrow: 'Built to order', name: 'Time trial & triathlon',
+      h1: 'Time trial and triathlon bike',
+      meta: 'Built to order',
+      cardText: 'A time trial or triathlon bike built to order around your position and your race.',
+      h2: 'Built for you and the clock',
+      p1: 'The Spectre TT is built to order for time trials and triathlon. Henrik has raced against the clock himself and sets the bike up around your position.',
+      p2: 'Like every Spectre, it rolls on hand-built wheels.',
+      caption: 'Henrik Svarre racing a time trial', cta: 'Talk to Henrik about a custom build'
+    },
+    henrik: {
+      h1: 'Henrik Svarre: the man behind Spectre',
+      p1: 'Henrik Svarre is one of Denmark’s well-known cycling names. He has won the Danish national title and raced the World Championships.',
+      p2: 'Spectre is his own marque. Every bike is designed, raced and hand-built by Henrik, and when you buy one, he is the person you talk to.',
+      resultsH2: 'Results', r1: 'National title', r1t: 'Danish champion', r2: 'Worlds', r2t: 'World Championship results',
+      cta: 'Book a visit with Henrik'
+    },
+    contact: {
+      h1: 'Contact and book a visit: bike shop in Hvidovre, Copenhagen',
+      p: 'The shop is open by appointment. Book a time and Henrik will have the bike ready for you to try.',
+      name: 'Name', email: 'Email', phone: 'Phone (optional)', interest: 'I’m interested in', msg: 'Message (optional)', send: 'Send enquiry',
+      thanksH: 'Thank you. See you in Hvidovre.', thanksP: 'Henrik will be in touch to arrange a time.',
+      faqH2: 'Frequently asked questions',
+      chips: ['Gravel', 'Road', 'Time trial', 'Wheelset']
+    },
+    faq: [
+      { q: 'Can I try the bike?', a: 'Yes. Book a visit and you can try the bike in Hvidovre.' },
+      { q: 'Can I choose the colour?', a: 'Yes. Other colours are +1,000 DKK.' },
+      { q: 'Who builds the wheels?', a: 'Every wheel is hand-built around our own hubs by John E., Denmark’s finest wheelbuilder.' },
+      { q: 'Which sizes are available?', a: 'The road bike comes in 44-58 cm and is built to your measurements.' },
+      { q: 'Where are you?', a: 'Hvidovre, just outside Copenhagen - open by appointment.' }
+    ],
+    byAppt: 'Open by appointment', footAddr: 'Hvidovre, Denmark · By appointment',
+    footBikes: 'Bikes', footGravel: 'Carbon gravel bike', footRacer: 'Carbon road bike', footTT: 'Time trial & triathlon', footWheels: 'Hand-built wheels',
+    footContact: 'Contact & booking', footVisit: 'Visit', footFollow: 'Follow', footMade: 'Hand-built in Denmark',
+    alt: {
+      gravAction: 'Rider on a Spectre carbon gravel bike in matte black with copper logo on a muddy autumn forest track',
+      raceAction: 'Rider on a Spectre carbon road bike at speed on a coastal road at sunset',
+      gravStudio: 'Spectre carbon gravel bike in matte black with copper logo, SRAM Force AXS and hand-built wheels',
+      raceStudio: 'Spectre carbon road bike in matte black with copper logo, SRAM Force AXS and Red E1 crankset',
+      bordeaux: 'Spectre carbon gravel bike in bordeaux with copper logo, SRAM AXS',
+      grey: 'Spectre carbon gravel bike in black and grey with white logo, SRAM AXS',
+      tt: 'Spectre time trial and triathlon bike in matte black with aero bar and integrated bottles',
+      wheel: 'Hand-built Spectre carbon wheel with own hub and spokes, built by John E.',
+      axs: 'SRAM AXS wireless rear derailleur and cassette on a bordeaux Spectre gravel bike',
+      saddle: '3D-printed saddle and carbon seatpost on a black and grey Spectre frame',
+      forest: 'Bordeaux Spectre carbon gravel bike leaning against a tree on a forest track at dawn',
+      henrik: 'Henrik Svarre racing a time trial bike'
+    }
+  }
+};
+const META = {
+  da: {
+    home: ['Spectre-Bike | Håndbyggede carbon gravel- og racercykler af Henrik Svarre, Hvidovre', 'Carbon gravelcykel og racercykel med håndbyggede hjul. Udviklet, kørt og håndbygget af danmarksmester Henrik Svarre. Cykelforretning i Hvidovre, åbent efter aftale.'],
+    gravel: ['Spectre Gravel | Carbon gravelcykel 7,5 kg, SRAM AXS, 39.000 kr', 'Let carbon gravelcykel på 7,5 kg med SRAM Force AXS 1x12 og håndbyggede carbonhjul. Håndbygget af Henrik Svarre i Hvidovre. 39.000 kr.'],
+    racer: ['Spectre Racer | Racercykel i carbon 6,7 kg, 45.000 kr', 'Henrik Svarres egen racercykel i carbon: 6,7 kg, SRAM Force AXS, Red E1, håndbyggede hjul. Str. 44-58 cm. 45.000 kr.'],
+    tt: ['Enkeltstartscykel & triathloncykel | Specialbygning | Spectre-Bike', 'Enkeltstartscykel og triathloncykel bygget på bestilling af Henrik Svarre med håndbyggede hjul. 49.000 kr.'],
+    wheels: ['Håndbyggede hjul | Carbon hjulsæt 1.260 g, 8.500 kr | Spectre-Bike', 'Ingen maskinbyggede hjul. Carbon hjulsæt håndbygget med eget navsæt af John E. 1.260 g, 8.500 kr.'],
+    henrik: ['Henrik Svarre | Danmarksmester og manden bag Spectre-Bike', 'Henrik Svarre har vundet DM-guld og kørt VM. Han udvikler, kører og håndbygger alle Spectre-cykler i Hvidovre.'],
+    contact: ['Kontakt & book tid | Cykelforretning i Hvidovre | Spectre-Bike', 'Book en prøvetur hos Henrik Svarre. Cykelforretning i Hvidovre, åbent efter aftale. Custom cykel nær København.']
+  },
+  en: {
+    home: ['Spectre-Bike | Hand-built carbon gravel and road bikes by Henrik Svarre, Denmark', 'Carbon gravel and road bikes on hand-built wheels. Designed, raced and hand-built in Denmark by national champion Henrik Svarre. By appointment in Hvidovre, Copenhagen.'],
+    gravel: ['Spectre Gravel | 7.5 kg carbon gravel bike, SRAM AXS, 39,000 DKK', 'A light 7.5 kg carbon gravel bike with SRAM Force AXS 1x12 and hand-built carbon wheels. Hand-built by Henrik Svarre in Denmark. 39,000 DKK.'],
+    racer: ['Spectre Road | 6.7 kg carbon road bike, 45,000 DKK', 'Henrik Svarre’s own carbon road bike: 6.7 kg, SRAM Force AXS, Red E1, hand-built wheels. Sizes 44-58 cm. 45,000 DKK.'],
+    tt: ['Time trial & triathlon bike | Built to order | Spectre-Bike', 'Time trial and triathlon bike built to order by Henrik Svarre on hand-built wheels. 49,000 DKK.'],
+    wheels: ['Hand-built wheels | 1,260 g carbon wheelset, 8,500 DKK | Spectre-Bike', 'No machine-built wheels. Carbon wheelsets hand-built around our own hubs by John E. 1,260 g, 8,500 DKK.'],
+    henrik: ['Henrik Svarre | Danish champion and founder of Spectre-Bike', 'Henrik Svarre won the Danish national title and raced the Worlds. He designs, races and hand-builds every Spectre bike.'],
+    contact: ['Contact & book a visit | Bike shop in Hvidovre, Copenhagen | Spectre-Bike', 'Book a test ride with Henrik Svarre. Bike shop in Hvidovre near Copenhagen, open by appointment.']
+  }
+};
+
+const UI = {
+  da: { bikes: 'Cykler', contact: 'Kontakt', color: 'Farve', size: 'Størrelse', bookRide: 'Book prøvetur', orderYours: 'Bestil din', prev: 'Forrige billede', next: 'Næste billede', tabs: ['Overblik', 'Specifikationer', 'Geometri', 'Hjul'], techH2: 'Teknologi', geoH2: 'Geometri', keyNumbers: 'Nøgletal', fitLink: 'Book opmåling hos Henrik', alsoH2: 'Udforsk også', chooseSize: 'Vælg', viaFit: 'Ved opmåling', standard: 'Standard', extra: '+1.000 kr', sizes: 'Størrelser', chosen: 'Valgt størrelse',
+    swatch: { black: 'Sort/kobber', grey: 'Grå', bordeaux: 'Bordeaux', tt: 'Mat sort · valgfri logofarve' } },
+  en: { bikes: 'Bikes', contact: 'Contact', color: 'Colour', size: 'Size', bookRide: 'Book a test ride', orderYours: 'Order yours', prev: 'Previous image', next: 'Next image', tabs: ['Overview', 'Specifications', 'Geometry', 'Wheels'], techH2: 'Technology', geoH2: 'Geometry', keyNumbers: 'Key figures', fitLink: 'Book a fitting with Henrik', alsoH2: 'Explore more', chooseSize: 'Select', viaFit: 'At fitting', standard: 'Standard', extra: '+1,000 DKK', sizes: 'Sizes', chosen: 'Selected size',
+    swatch: { black: 'Black/copper', grey: 'Grey', bordeaux: 'Bordeaux', tt: 'Matte black · logo colour of your choice' } }
+};
+const IMG = (n) => n.startsWith('d_') ? { src: 'img/' + n + '-1200.webp', srcset: 'img/' + n + '-800.webp 800w, img/' + n + '-1200.webp 1200w', thumb: 'img/' + n + '-800.webp' } : n === 'henrik-tt' ? { src: 'img/henrik-tt-800.webp', srcset: '', thumb: 'img/henrik-tt-800.webp' } : { src: 'img/' + n + '-1600.webp', srcset: 'img/' + n + '-800.webp 800w, img/' + n + '-1600.webp 1600w' + (HI.includes(n) ? ', img/' + n + '-2400.webp 2400w' : ''), thumb: 'img/' + n + '-800.webp' };
+const HI = ['g_black','g_grey','g_bordeaux','r_side','r_front','r_rear','r_crank','t_side','t_front','t_rear','l_race1','l_race2','l_tt'];
+const GOLD = '#B87333', W = '#ECE8E2';
+const EX = {
+  da: { detH: 'Detaljer', dream: 'Specielt lavet drømmecykel', dreamP: 'Hver Spectre bygges specielt til dig.', loc: 'Hvidovre - åbent efter aftale', cityH: 'Bygget til dig', cityP: 'Hver Spectre bygges specielt til dig, efter dine mål.', ttLifeH: 'Dig mod uret', ttLifeP: 'Enkeltstart og triathlon. Bygget specielt til din position.', ttBandH: 'Dig mod uret', ttBandP: 'Spectre Enkeltstart: 8,6 kg, SRAM Red 46–56T og håndbyggede hjul op til 100 mm.' },
+  en: { detH: 'Details', dream: 'A dream bike, made for you', dreamP: 'Every Spectre is built specifically for you.', loc: 'Hvidovre - open by appointment', cityH: 'Built for you', cityP: 'Every Spectre is built specifically for you, to your measurements.', ttLifeH: 'You against the clock', ttLifeP: 'Time trial and triathlon. Built around your position.', ttBandH: 'You against the clock', ttBandP: 'Spectre Time Trial: 8.6 kg, SRAM Red 46–56T and hand-built wheels up to 100 mm.' }
+};
+const ALT2 = {
+  da: { gravStudio: 'Spectre carbon gravelcykel i mat sort med kobberlogo, SRAM Force AXS 1x12 og håndbyggede carbonhjul', grey: 'Spectre carbon gravelcykel i mat sort og lysegrå, SRAM AXS og håndbyggede carbonhjul', bordeaux: 'Spectre carbon gravelcykel i bordeaux, SRAM AXS og håndbyggede carbonhjul', raceStudio: 'Spectre racercykel i carbon, mat sort med kobberlogo, set fra siden', rFront: 'Spectre racercykel i carbon set skråt forfra med SRAM AXS og håndbyggede carbonfælge', rRear: 'Spectre racercykel i carbon set skråt bagfra med kobberlogo og SRAM Red E1', axs: 'SRAM Red kranksæt og SRAM AXS forskifter på Spectre racercykel med kobberlogo', tt: 'Spectre enkeltstartscykel og triathloncykel i mat sort med hvidt logo, aerobøjle og integrerede flasker', tFront: 'Spectre enkeltstartscykel i mat sort set skråt forfra med aerobøjle', saddle: '3D-printet sadel på Spectre enkeltstartscykel set skråt bagfra', lrace1: 'Rytter på Spectre racercykel i carbon i hårnålesving på bjergvej ved solopgang', lrace2: 'Spectre racercykel i mat sort med kobberlogo på våde brosten i byen i skumringen', ltt: 'Rytter i aeroposition på Spectre enkeltstartscykel på landevej ved solopgang' },
+  en: { gravStudio: 'Spectre carbon gravel bike in matte black with copper logo, SRAM Force AXS 1x12 and hand-built carbon wheels', grey: 'Spectre carbon gravel bike in matte black and light grey, SRAM AXS and hand-built carbon wheels', bordeaux: 'Spectre carbon gravel bike in bordeaux, SRAM AXS and hand-built carbon wheels', raceStudio: 'Spectre carbon road bike in matte black with copper logo, side view', rFront: 'Spectre carbon road bike, front three-quarter view, SRAM AXS and hand-built carbon rims', rRear: 'Spectre carbon road bike, rear three-quarter view with copper logo and SRAM Red E1', axs: 'SRAM Red crankset and SRAM AXS front derailleur on a Spectre road bike with copper logo', tt: 'Spectre time trial and triathlon bike in matte black with white logo, aero bar and integrated bottles', tFront: 'Spectre time trial bike in matte black, front three-quarter view with aero bar', saddle: '3D-printed saddle on a Spectre time trial bike, rear three-quarter view', lrace1: 'Rider on a Spectre carbon road bike in a mountain hairpin at sunrise', lrace2: 'Spectre road bike in matte black with copper logo on wet cobbles at dusk', ltt: 'Rider in aero position on a Spectre time trial bike on a country road at sunrise' }
+};
+const TECH2 = {
+  da: { cockpit: ['Rent cockpit', 'SRAM AXS-greb og et rent, samlet cockpit.'], aero: ['Aero-stel', 'Aerodynamiske profiler, integrerede flasker og aerobøjle.'], crank: ['SRAM Red 46–56T', 'SRAM Red kranksæt med klinge fra 46 til 56 tænder og SRAM Force bagskifter.'] },
+  en: { cockpit: ['Clean cockpit', 'SRAM AXS levers and a clean, unified cockpit.'], aero: ['Aero frame', 'Aerodynamic profiles, integrated bottles and an aero bar.'], crank: ['SRAM Red 46–56T', 'SRAM Red crankset with chainrings from 46 to 56 teeth and a SRAM Force rear derailleur.'] }
+};
+const HEN = {
+  da: { headline: 'Mindst 4', sub: 'Danske mesterskaber i alt', items: [
+    { y: '1997', c: W, r: [{ t: 'VM lang duatlon, Zofingen (nr. 23)' }] },
+    { y: '2000', c: W, r: [{ t: 'Nr. 13 ved VM i duatlon, Pretoria' }, { t: 'Nr. 5 samlet i World Cup' }] },
+    { y: '2002', c: W, r: [{ t: 'VM lang duatlon, Weyer, Østrig' }] },
+    { y: '2003', c: GOLD, r: [{ t: 'DM-guld cross-duatlon (Helsingør)' }] },
+    { y: '2004', c: GOLD, r: [{ t: 'DM-guld lang duatlon (Fredericia)' }, { t: 'DM-guld cross-duatlon (Odense)' }, { t: 'Nr. 4 VM lang duatlon' }] },
+    { y: '2015', c: GOLD, r: [{ t: 'DM-guld MTB-maraton H50 for Holte CK' }] },
+    { y: 'M60', c: GOLD, r: [{ t: 'DM-vinder Master 60 XCM' }] } ] },
+  en: { headline: 'At least 4', sub: 'Danish national titles in total', items: [
+    { y: '1997', c: W, r: [{ t: 'Long-distance Duathlon World Championships, Zofingen (23rd)' }] },
+    { y: '2000', c: W, r: [{ t: '13th at the Duathlon World Championships, Pretoria' }, { t: '5th overall in the World Cup' }] },
+    { y: '2002', c: W, r: [{ t: 'Long-distance Duathlon World Championships, Weyer, Austria' }] },
+    { y: '2003', c: GOLD, r: [{ t: 'Danish champion, cross duathlon (Helsingør)' }] },
+    { y: '2004', c: GOLD, r: [{ t: 'Danish champion, long-distance duathlon (Fredericia)' }, { t: 'Danish champion, cross duathlon (Odense)' }, { t: '4th at the Long-distance Duathlon World Championships' }] },
+    { y: '2015', c: GOLD, r: [{ t: 'Danish champion, MTB marathon M50, Holte CK' }] },
+    { y: 'M60', c: GOLD, r: [{ t: 'Danish champion, Master 60 XCM' }] } ] }
+};
+const TTPR = (lang, t, ui, nf) => { const da = lang === 'da'; return {
+  label: 'Enkeltstart · produkt', crumb: da ? 'Spectre Enkeltstart' : 'Spectre Time Trial', h1: t.tt.h1, price: nf('49.000 kr', '49,000 DKK'),
+  meta: da ? '8,6 kg · SRAM Red 46–56T · Force bagskifter' : '8.6 kg · SRAM Red 46–56T · Force rear derailleur',
+  colorNote: da ? 'Spectre-mærker i valgfri farve.' : 'Spectre logos in the colour of your choice.', hasSizes: true, sizeList: ['S', 'M', 'L'],
+  sizeNote: da ? 'S, M og L. Bygges efter dine mål.' : 'S, M and L. Built to your measurements.',
+  numbers: [{ v: nf('8,6', '8.6'), u: 'kg', l: da ? 'Vægt' : 'Weight' }, { v: '100', u: 'mm', l: da ? 'Fælgprofil bag, op til' : 'Rear rim depth, up to' }, { v: '46–56', u: 'T', l: da ? 'SRAM Red kranksæt' : 'SRAM Red crankset' }, { v: 'S/M/L', u: '', l: ui.sizes }],
+  ovH2: t.tt.h2, p1: t.tt.p1, p2: t.tt.p2,
+  specs: [S(da ? 'Pris' : 'Price', nf('49.000 kr', '49,000 DKK')), S(da ? 'Vægt' : 'Weight', nf('8,6 kg', '8.6 kg')), S(da ? 'Kranksæt' : 'Crankset', 'SRAM Red, 46–56T'), S(da ? 'Bagskifter' : 'Rear derailleur', 'SRAM Force'), S(da ? 'Fælge' : 'Rims', da ? '50–100 mm bag / 30–88 mm foran' : '50–100 mm rear / 30–88 mm front'), S(da ? 'Pladehjul' : 'Disc wheel', nf('+4.000 kr', '+4,000 DKK')), S(da ? 'Størrelser' : 'Sizes', 'S / M / L'), S(da ? 'Mærker' : 'Logos', da ? 'Spectre-mærker i valgfri farve' : 'Spectre logos in any colour')],
+  geoNote: da ? 'Fås i S, M og L. Positionen sættes op efter dine mål ved opmåling hos Henrik.' : 'Available in S, M and L. Your position is set up at a fitting with Henrik.',
+  wheelsP: da ? 'Håndbyggede hjul med fælgprofil fra 50 til 100 mm bag og 30 til 88 mm foran. Pladehjul kan tilvælges for +4.000 kr.' : 'Hand-built wheels with rim depths from 50 to 100 mm rear and 30 to 88 mm front. A disc wheel is available for +4,000 DKK.',
+  wheelSpecs: [S(da ? 'Bag' : 'Rear', '50–100 mm'), S(da ? 'Foran' : 'Front', '30–88 mm'), S(da ? 'Pladehjul' : 'Disc wheel', nf('+4.000 kr', '+4,000 DKK'))],
+  voice: t.byHenrik + '.', voiceCtx: da ? 'Spectre Enkeltstart' : 'Spectre Time Trial', chip: 2
+}; };
+const TECH = {
+  da: {
+    wheels: ['Håndbyggede hjul', 'Håndbygget med eget navsæt af John E. Ingen maskinbyggede hjul.'],
+    axs: ['SRAM AXS', 'Trådløs elektronisk gearing, 1×12. Rene linjer og præcise skift.'],
+    carbon: ['Oversize carbon', 'Oversize carbonrør gennem hele stellet. Udviklet og kørt af Henrik.'],
+    saddle: ['3D-printet sadel', 'Gitterstruktur, der fordeler trykket på lange dage.'],
+    udh: ['SRAM UDH', 'Universelt dropout. En reservedel fås i hele verden for 100 kr.']
+  },
+  en: {
+    wheels: ['Hand-built wheels', 'Built around our own hubs by John E. No machine-built wheels.'],
+    axs: ['SRAM AXS', 'Wireless electronic shifting, 1×12. Clean lines, precise shifts.'],
+    carbon: ['Oversize carbon', 'Oversize carbon tubes throughout the frame. Developed and raced by Henrik.'],
+    saddle: ['3D-printed saddle', 'A lattice structure that spreads pressure over long days.'],
+    udh: ['SRAM UDH', 'Universal derailleur hanger. A replacement is available worldwide for 100 DKK.']
+  }
+};
+const ORDER = ['home', 'gravel', 'racer', 'tt', 'wheels', 'henrik', 'contact'];
+
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1400, scrolled: false, menu: false, lang: 'da', page: 'home', finish: 'black', chip: 0, sent: false, gi: 0, size: null, tab: 0, mega: false };
+
+  site() { return (this.props.siteUrl || 'https://www.spectre-bike.dk').replace(/\/$/, ''); }
+  isLive() { try { return location.origin === new URL(this.site()).origin; } catch (e) { return false; } }
+  parse() {
+    const raw = (this.isLive() ? location.pathname : (location.hash || '').replace(/^#/, '')).replace(/^\/+|\/+$/g, '');
+    for (const lang of ['en', 'da']) for (const pg of ORDER) if (SLUGS[lang][pg] === raw) return { lang, page: pg };
+    return { lang: raw.startsWith('en') ? 'en' : 'da', page: 'home' };
+  }
+  href(lang, pg) { const s = SLUGS[lang][pg]; return this.isLive() ? '/' + s : '#/' + s; }
+  abs(lang, pg) { const s = SLUGS[lang][pg]; return this.site() + '/' + s; }
+
+  componentDidMount() {
+    this.onR = () => this.setState({ w: window.innerWidth });
+    this.onS = () => { const s = window.scrollY > 40; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+    this.onRoute = () => { const r = this.parse(); this.setState({ ...r, menu: false, sent: false, gi: 0, tab: 0, mega: false, finish: 'black', size: null }); window.scrollTo(0, 0); };
+    this.onClick = (e) => {
+      if (!this.isLive()) return;
+      const a = e.target.closest && e.target.closest('a[href^="/"]');
+      if (!a || a.target === '_blank') return;
+      e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); this.onRoute();
+    };
+    window.addEventListener('resize', this.onR);
+    window.addEventListener('scroll', this.onS, { passive: true });
+    window.addEventListener('hashchange', this.onRoute);
+    window.addEventListener('popstate', this.onRoute);
+    document.addEventListener('click', this.onClick);
+    const r = this.parse(); this.setState(r);
+    this.onS();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onR);
+    window.removeEventListener('scroll', this.onS);
+    window.removeEventListener('hashchange', this.onRoute);
+    window.removeEventListener('popstate', this.onRoute);
+    document.removeEventListener('click', this.onClick);
+  }
+  componentDidUpdate() { this.updateHead(); }
+
+  updateHead() {
+    const { lang, page } = this.state;
+    const key = lang + page + (this.props.phone || '') + (this.props.street || '') + (this.props.facebookUrl || '') + this.site();
+    if (this._head === key) return; this._head = key;
+    const [title, desc] = META[lang][page];
+    const d = document, h = d.head;
+    d.documentElement.lang = lang;
+    d.querySelectorAll('title').forEach(el => { el.textContent = title; });
+    d.title = title;
+    clearTimeout(this._titleT);
+    this._titleT = setTimeout(() => { if (d.title !== title) d.querySelectorAll('title').forEach(el => { el.textContent = title; }); }, 300);
+    const meta = (attr, name, content) => { let m = h.querySelector(`meta[${attr}="${name}"]`); if (!m) { m = d.createElement('meta'); m.setAttribute(attr, name); h.appendChild(m); } m.setAttribute('content', content); };
+    const link = (sel, rel, href, extra) => { let l = h.querySelector(sel); if (!l) { l = d.createElement('link'); l.rel = rel; if (extra) for (const k in extra) l.setAttribute(k, extra[k]); h.appendChild(l); } l.href = href; };
+    const url = this.abs(lang, page), img = this.site() + '/uploads/spectre-grav_action.jpg';
+    meta('name', 'description', desc);
+    meta('name', 'robots', 'index, follow, max-image-preview:large');
+    meta('property', 'og:title', title); meta('property', 'og:description', desc);
+    meta('property', 'og:url', url); meta('property', 'og:image', img);
+    meta('property', 'og:locale', lang === 'da' ? 'da_DK' : 'en_GB');
+    link('link[rel="canonical"]', 'canonical', url);
+    link('link[hreflang="da"]', 'alternate', this.abs('da', page), { hreflang: 'da' });
+    link('link[hreflang="en"]', 'alternate', this.abs('en', page), { hreflang: 'en' });
+    link('link[hreflang="x-default"]', 'alternate', this.abs('da', page), { hreflang: 'x-default' });
+
+    const site = this.site(), t = COPY[lang];
+    const addr = { '@type': 'PostalAddress', addressLocality: 'Hvidovre', addressCountry: 'DK' };
+    const CD = this.contactData();
+    const store = { '@type': 'BicycleStore', '@id': site + '/#store', name: 'Spectre-Bike', url: site + '/', logo: site + '/spectre-logo.svg', image: img, description: META[lang].home[1], address: addr, priceRange: '8.500–49.000 DKK', founder: { '@id': site + '/#henrik' }, openingHours: [], hasMap: undefined };
+    delete store.hasMap; store.openingHours = undefined; delete store.openingHours;
+    store.specialOpeningHoursSpecification = undefined; delete store.specialOpeningHoursSpecification;
+    store.amenityFeature = [{ '@type': 'LocationFeatureSpecification', name: lang === 'da' ? 'Åbent efter aftale' : 'Open by appointment', value: true }];
+    store.telephone = CD.telIntl; store.email = CD.email; store.sameAs = [CD.fb];
+    store.contactPoint = { '@type': 'ContactPoint', telephone: CD.telIntl, email: CD.email, contactType: 'customer service', availableLanguage: ['da', 'en'] };
+    const person = { '@type': 'Person', '@id': site + '/#henrik', name: 'Henrik Svarre', jobTitle: lang === 'da' ? 'Grundlægger og cykelbygger' : 'Founder and bike builder', worksFor: { '@id': site + '/#store' }, award: lang === 'da' ? ['Danmarksmester (DM-guld)'] : ['Danish national champion'], url: this.abs(lang, 'henrik'), image: site + '/uploads/spectre-henrik-tt.jpg' };
+    const prod = (pg, name, price, image, desc) => ({ '@type': 'Product', '@id': this.abs(lang, pg) + '#product', name, brand: { '@type': 'Brand', name: 'Spectre' }, image: site + '/uploads/' + image, description: desc, url: this.abs(lang, pg), offers: { '@type': 'Offer', price: String(price), priceCurrency: 'DKK', url: this.abs(lang, pg), seller: { '@id': site + '/#store' } } });
+    const products = {
+      gravel: prod('gravel', 'Spectre Gravel', 39000, 'spectre-studio_grav_side_black.jpg', META[lang].gravel[1]),
+      racer: prod('racer', lang === 'da' ? 'Spectre Racer' : 'Spectre Road', 45000, 'spectre-studio_race_side.jpg', META[lang].racer[1]),
+      tt: prod('tt', lang === 'da' ? 'Spectre Enkeltstart' : 'Spectre Time Trial', 49000, 'spectre-studio_tt_1_side.jpg', META[lang].tt[1]),
+      wheels: prod('wheels', lang === 'da' ? 'Spectre håndbygget carbon hjulsæt' : 'Spectre hand-built carbon wheelset', 8500, 'spectre-detail_wheel.jpg', META[lang].wheels[1])
+    };
+    products.gravel.weight = { '@type': 'QuantitativeValue', value: 7.5, unitCode: 'KGM' };
+    products.racer.weight = { '@type': 'QuantitativeValue', value: 6.7, unitCode: 'KGM' };
+    products.wheels.weight = { '@type': 'QuantitativeValue', value: 1260, unitCode: 'GRM' };
+    const graph = [store, person];
+    if (page === 'home') graph.push(products.gravel, products.racer, products.tt, products.wheels);
+    if (products[page]) graph.push(products[page]);
+    if (page === 'contact') graph.push({ '@type': 'FAQPage', mainEntity: t.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+    const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Spectre-Bike', item: this.abs(lang, 'home') }];
+    if (page !== 'home') crumbs.push({ '@type': 'ListItem', position: 2, name: META[lang][page][0].split(' | ')[0], item: url });
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
+    let s = d.getElementById('spectre-jsonld');
+    if (!s) { s = d.createElement('script'); s.type = 'application/ld+json'; s.id = 'spectre-jsonld'; h.appendChild(s); }
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  contactData() {
+    const raw = this.props.phone || '+45 28 69 23 55';
+    const digits = raw.replace(/[^0-9]/g, '');
+    const intl = digits.startsWith('45') ? digits : '45' + digits;
+    return { phoneDisp: intl.slice(2).replace(/(\d{2})(?=\d)/g, '$1 ').trim(), tel: 'tel:+' + intl, wa: 'https://wa.me/' + intl, telIntl: '+' + intl,
+      email: this.props.email || 'info@spectre-bike.com', fb: this.props.facebookUrl || 'https://www.facebook.com/SpectreBike/' };
+  }
+  renderVals() {
+    const { w, scrolled, menu, lang, page, finish, chip, sent, gi, size, tab, mega } = this.state;
+    if (typeof document !== 'undefined') setTimeout(() => this.updateHead(), 0);
+    const t = { ...COPY[lang], alt: { ...COPY[lang].alt, ...ALT2[lang] } };
+    const mobile = w < 960;
+    const solid = scrolled || menu || mega || page !== 'home';
+    const race = (this.props.heroVariant ?? 'Gravel') === 'Race';
+    const r = {}; ORDER.forEach(pg => { r[pg] = this.href(lang, pg); });
+    const p = {}; ORDER.forEach(pg => { p[pg] = page === pg; });
+    const other = lang === 'da' ? 'en' : 'da';
+    const navKeys = ['gravel', 'racer', 'tt', 'wheels', 'henrik'];
+    const sw = ['black', 'bordeaux', 'grey'];
+    const dots = { black: '#1A1A1C', bordeaux: '#4A1620', grey: '#C9CACC' };
+    const C = this.contactData();
+    const phone = C.phoneDisp;
+
+    const ui = UI[lang];
+    const al = t.alt;
+    const isProduct = page === 'gravel' || page === 'racer' || page === 'tt';
+    const isG = page === 'gravel';
+    const isT = page === 'tt';
+    const GAL = { gravel: [['g_black', al.gravStudio], ['g_grey', al.grey], ['g_bordeaux', al.bordeaux]], racer: [['r_side', al.raceStudio], ['r_front', al.rFront], ['r_rear', al.rRear], ['r_crank', al.axs]], tt: [['t_side', al.tt], ['t_front', al.tFront], ['t_rear', al.saddle]] };
+    const gal = (GAL[page] || GAL.gravel).map(x => [x[0], x[1], 'cover', 'center']);
+    const GK = ['black', 'grey', 'bordeaux'];
+    const gIdx = Math.min(gi, gal.length - 1);
+    const cur = gal[gIdx];
+    const go = (d) => { const n = (gIdx + d + gal.length) % gal.length; this.setState(isG ? { gi: n, finish: GK[n] } : { gi: n }); };
+    const numFmt = (da, en) => lang === 'da' ? da : en;
+    const sizesArr = [44, 46, 48, 50, 52, 54, 56, 58];
+    const da = lang === 'da';
+    const gc = GK[gIdx];
+    const DET = {
+      black: [['d_gb_drive', da ? 'Drivlinje · SRAM Force AXS 1x12' : 'Drivetrain · SRAM Force AXS 1x12', da ? 'SRAM Force AXS drivlinje og håndbygget carbonhjul på Spectre gravelcykel i mat sort' : 'SRAM Force AXS drivetrain and hand-built carbon wheel on a matte black Spectre gravel bike'], ['d_gb_logo', da ? 'Kobberlogo' : 'Copper logo', da ? 'Spectre-logo i kobber på skrårøret af gravelcyklen i mat sort carbon' : 'Copper Spectre logo on the down tube of the matte black carbon gravel bike'], ['d_gb_cockpit', 'Cockpit', da ? 'Cockpit med SRAM AXS-greb på Spectre gravelcykel i mat sort' : 'Cockpit with SRAM AXS levers on a matte black Spectre gravel bike'], ['d_gb_saddle', da ? '3D-printet sadel' : '3D-printed saddle', da ? '3D-printet sadel og carbon sadelpind på Spectre gravelcykel i mat sort' : '3D-printed saddle and carbon seatpost on a matte black Spectre gravel bike']],
+      grey: [['d_gg_drive', da ? 'Drivlinje · SRAM AXS' : 'Drivetrain · SRAM AXS', da ? 'Drivlinje og håndbygget carbonhjul på Spectre gravelcykel i lysegrå' : 'Drivetrain and hand-built carbon wheel on a light grey Spectre gravel bike'], ['d_gg_cockpit', 'Cockpit', da ? 'Cockpit med SRAM AXS-greb på Spectre gravelcykel i sort og lysegrå' : 'Cockpit with SRAM AXS levers on a black and light grey Spectre gravel bike']],
+      bordeaux: [['d_gx_drive', da ? 'Drivlinje · SRAM AXS' : 'Drivetrain · SRAM AXS', da ? 'Drivlinje og håndbygget carbonhjul på Spectre gravelcykel i bordeaux' : 'Drivetrain and hand-built carbon wheel on a bordeaux Spectre gravel bike'], ['d_gx_cockpit', 'Cockpit', da ? 'Cockpit med SRAM AXS-greb på Spectre gravelcykel i bordeaux' : 'Cockpit with SRAM AXS levers on a bordeaux Spectre gravel bike']],
+      racer: [['d_r_cockpit', 'Cockpit', da ? 'Cockpit med SRAM AXS-greb på Spectre racercykel i mat sort' : 'Cockpit with SRAM AXS levers on a matte black Spectre road bike'], ['d_r_logo', da ? 'Kobberlogo · carbonfælg' : 'Copper logo · carbon rim', da ? 'Kobberlogo og håndbygget carbonfælg på Spectre racercykel' : 'Copper logo and hand-built carbon rim on a Spectre road bike'], ['d_r_drive', da ? 'Drivlinje · SRAM UDH' : 'Drivetrain · SRAM UDH', da ? 'SRAM AXS bagskifter og UDH-dropout på Spectre racercykel' : 'SRAM AXS rear derailleur and UDH dropout on a Spectre road bike'], ['d_r_saddle', da ? 'Sadel' : 'Saddle', da ? 'Sadel og carbon sadelpind på Spectre racercykel' : 'Saddle and carbon seatpost on a Spectre road bike'], ['r_crank', 'SRAM Red E1', al.axs]],
+      tt: [['d_t_front', da ? 'Aero-cockpit' : 'Aero cockpit', da ? 'Aerobøjle og cockpit på Spectre enkeltstartscykel i mat sort' : 'Aero bar and cockpit on a matte black Spectre time trial bike'], ['d_t_logo', da ? 'Logo · integrerede flasker' : 'Logo · integrated bottles', da ? 'Spectre-logo og integrerede flasker på enkeltstartscyklen' : 'Spectre logo and integrated bottles on the time trial bike'], ['d_t_saddle', da ? '3D-printet sadel' : '3D-printed saddle', da ? '3D-printet sadel på aero-sadelpind på Spectre enkeltstartscykel' : '3D-printed saddle on the aero seatpost of a Spectre time trial bike'], ['d_t_rear', da ? 'Baghjul · Force bagskifter' : 'Rear wheel · Force derailleur', da ? 'Dybt carbon baghjul og SRAM Force bagskifter på Spectre enkeltstartscykel' : 'Deep carbon rear wheel and SRAM Force rear derailleur on a Spectre time trial bike']]
+    };
+    const detList = isG ? DET[gc] : isT ? DET.tt : DET.racer;
+    const D = (k) => detList.find(x => x[0] === k);
+    const studioOf = { black: 'g_black', grey: 'g_grey', bordeaux: 'g_bordeaux' }[gc];
+    const studioAlt = { black: al.gravStudio, grey: al.grey, bordeaux: al.bordeaux }[gc];
+    const techKeys = isT ? ['aero', 'wheels', 'crank', 'saddle'] : isG ? ['wheels', 'cockpit', 'carbon', 'saddle'] : ['wheels', 'axs', 'cockpit', 'saddle', 'udh'];
+    const tI = (d, pos) => d ? [d[0], d[2], pos || 'center', 1] : null;
+    const techImg = isT ? { aero: tI(D('d_t_front')), wheels: tI(D('d_t_rear')), crank: tI(D('d_t_logo')), saddle: tI(D('d_t_saddle')) }
+      : isG ? { wheels: tI(D(gc === 'black' ? 'd_gb_drive' : gc === 'grey' ? 'd_gg_drive' : 'd_gx_drive')), cockpit: tI(D(gc === 'black' ? 'd_gb_cockpit' : gc === 'grey' ? 'd_gg_cockpit' : 'd_gx_cockpit')), carbon: gc === 'black' ? tI(D('d_gb_logo')) : [studioOf, studioAlt, '55% center', 1], saddle: gc === 'black' ? tI(D('d_gb_saddle')) : [studioOf, studioAlt, '18% center', 1] }
+      : { wheels: tI(D('d_r_logo')), axs: tI(D('r_crank'), '50% center'), cockpit: tI(D('d_r_cockpit')), saddle: tI(D('d_r_saddle')), udh: tI(D('d_r_drive')) };
+    const pr = isT ? TTPR(lang, t, ui, numFmt) : isG ? {
+      label: 'Gravel · produkt', crumb: 'Spectre Gravel', h1: t.gravel.h1, price: numFmt('39.000 kr', '39,000 DKK'), meta: t.gravel.meta,
+      colorNote: '', hasSizes: false, sizeNote: lang === 'da' ? 'Størrelse fastlægges ved personlig opmåling hos Henrik.' : 'Your size is set at a personal fitting with Henrik.',
+      numbers: [{ v: numFmt('7,5', '7.5'), u: 'kg', l: lang === 'da' ? 'Vægt' : 'Weight' }, { v: numFmt('1.430', '1,430'), u: 'g', l: lang === 'da' ? 'Håndbygget hjulsæt' : 'Hand-built wheelset' }, { v: '45', u: 'mm', l: lang === 'da' ? 'Fælgprofil' : 'Rim depth' }, { v: '1×12', u: '', l: 'SRAM Force AXS' }],
+      ovH2: t.gravel.h2, p1: t.gravel.p1, p2: t.gravel.p2, specs: t.gravel.specs,
+      geoNote: lang === 'da' ? 'Geometri og størrelse fastlægges ved personlig opmåling hos Henrik. Vi offentliggør kun mål, vi kan stå inde for.' : 'Geometry and size are set at a personal fitting with Henrik.',
+      wheelsP: t.gravel.wheelsP, wheelSpecs: t.wheels.gravelSpecs,
+      lifeH2: t.home.forestH2, lifeP: t.home.forestP,
+      voice: t.byHenrik + '.', voiceCtx: 'Spectre Gravel', chip: 0
+    } : {
+      label: 'Racer · produkt', crumb: lang === 'da' ? 'Spectre Racer' : 'Spectre Road', h1: t.racer.h1, price: numFmt('45.000 kr', '45,000 DKK'), meta: t.racer.meta,
+      colorNote: lang === 'da' ? 'Andre farver +1.000 kr efter aftale.' : 'Other colours +1,000 DKK on request.', hasSizes: false, sizeText: lang === 'da' ? '44-58 cm' : '44-58 cm', sizeNote: lang === 'da' ? '44-58 cm, bygges efter dine mål.' : '44-58 cm, built to your measurements.',
+      numbers: [{ v: numFmt('6,7', '6.7'), u: 'kg', l: lang === 'da' ? 'Uden pedaler' : 'Without pedals' }, { v: '34', u: 'mm', l: lang === 'da' ? 'Fælgbredde, håndbygget' : 'Rim width, hand-built' }, { v: '28', u: 'mm', l: 'Continental GP5000' }, { v: '44–58', u: 'cm', l: ui.sizes }],
+      ovH2: lang === 'da' ? 'Henriks egen cykel' : 'Henrik’s own bike', p1: t.racer.p1, p2: t.racer.p2, specs: t.racer.specs,
+      geoNote: lang === 'da' ? 'Detaljerede geometrimål oplyses ved opmåling hos Henrik.' : 'Detailed geometry figures are provided at your fitting with Henrik.',
+      wheelsP: t.racer.wheelsP, wheelSpecs: t.wheels.racerSpecs,
+      lifeH2: t.home.bandH2, lifeP: t.home.bandP,
+      voice: '“' + t.quote + '”', voiceCtx: t.quoteCtx, chip: 1
+    };
+    const swKeys = isG ? ['black', 'grey', 'bordeaux'] : isT ? ['tt'] : ['black'];
+    const dotsP = { black: 'linear-gradient(135deg,#1A1A1C 55%,#B87333 55%)', grey: 'linear-gradient(135deg,#1A1A1C 50%,#C9CACC 50%)', bordeaux: 'linear-gradient(135deg,#4A1620 55%,#B87333 55%)', tt: 'linear-gradient(135deg,#1A1A1C 55%,#ECE8E2 55%)' };
+    const fin = isG ? GK[gIdx] : isT ? 'tt' : 'black';
+    const lifeImg = isG ? IMG('grav_action') : IMG('race_action');
+    const bikeCard = (k) => ({
+      gravel: { name: 'Gravel', price: numFmt('39.000 kr', '39,000 DKK'), meta: t.gravel.meta, href: r.gravel, img: 'img/g_black-800.webp', alt: al.gravStudio, pos: 'center', link: t.home.gravelLink },
+      racer: { name: t.racerName, price: numFmt('45.000 kr', '45,000 DKK'), meta: t.racer.meta, href: r.racer, img: 'img/r_side-800.webp', alt: al.raceStudio, pos: 'center', link: t.home.racerLink },
+      tt: { name: t.tt.name, price: numFmt('49.000 kr', '49,000 DKK'), meta: t.tt.meta, href: r.tt, img: 'img/t_side-800.webp', alt: al.tt, pos: 'center', link: t.home.ttLink },
+      wheels: { name: t.footWheels, price: numFmt('8.500 kr', '8,500 DKK'), meta: numFmt('1.260 g · John E.', '1,260 g · John E.'), href: r.wheels, img: 'img/detail_wheel-800.webp', alt: al.wheel, pos: '50% 40%', link: t.wheels.link }
+    })[k];
+    this._touch = this._touch || {};
+    const extra = {
+      details: detList.map(x => { const im = IMG(x[0]); return { src: im.src, srcset: im.srcset, alt: x[2], cap: x[1], pos: 'center' }; }),
+      detCols: mobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(' + (detList.length > 4 ? 5 : 4) + ',minmax(0,1fr))',
+      detNote: isG ? 'Spectre Gravel · ' + ui.swatch[gc] : pr.crumb,
+      ui, isProduct, pr, ex: EX[lang], locLine: EX[lang].loc, hen: HEN[lang],
+      prCols: mobile ? 'minmax(0,1fr)' : 'minmax(0,1.65fr) minmax(0,1fr)',
+      buyPos: mobile ? 'static' : 'sticky',
+      g: { src: IMG(cur[0]).src, srcset: IMG(cur[0]).srcset, alt: cur[1], fit: cur[2], pos: cur[3] },
+      gCount: (gIdx + 1) + ' / ' + gal.length,
+      thumbs: gal.map((x, i) => ({ src: IMG(x[0]).thumb, alt: x[1], on: i === gIdx, border: i === gIdx ? '#B87333' : '#26262A', op: i === gIdx ? 1 : 0.55, pick: () => this.setState({ gi: i }) })),
+      prevImg: () => go(-1), nextImg: () => go(1),
+      touchStart: (e) => { this._touch.x = e.touches[0].clientX; },
+      touchEnd: (e) => { const dx = e.changedTouches[0].clientX - (this._touch.x || 0); if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); },
+      pswatches: swKeys.map(k => ({ label: ui.swatch[k], dot: dotsP[k], on: fin === k, ring: fin === k ? '#B87333' : '#3A3A40', pick: () => { if (isG) this.setState({ finish: k, gi: GK.indexOf(k) }); } })),
+      colorName: ui.swatch[fin], colorExtra: fin === 'black' || fin === 'tt' ? ui.standard : ui.extra,
+      sizes: (pr.sizeList || []).map(s => ({ label: s, on: size === s, border: size === s ? '#B87333' : '#3A3A40', bg: size === s ? '#B87333' : 'transparent', color: size === s ? '#0B0B0C' : '#ECE8E2', pick: () => this.setState({ size: s }) })),
+      sizeLabel: isT ? (typeof size === 'string' ? size : ui.chooseSize) : (pr.sizeText || ui.viaFit),
+      geo: isT ? [S(ui.sizes, 'S / M / L'), S(ui.chosen, typeof size === 'string' ? size : '–')] : isG ? [] : [S(ui.sizes, lang === 'da' ? '44-58 cm, bygges efter dine mål' : '44-58 cm, built to your measurements')],
+      tabs: ui.tabs.map((label, i) => ({ label, on: tab === i, line: tab === i ? '#B87333' : 'transparent', color: tab === i ? '#ECE8E2' : '#8F8A83', pick: () => this.setState({ tab: i }) })),
+      tabIs: { o: tab === 0, s: tab === 1, g: tab === 2, w: tab === 3 },
+      lifes: (isT ? [['l_tt', al.ltt, mobile ? '60% center' : 'center', EX[lang].ttLifeH, EX[lang].ttLifeP]] : isG ? [['grav_action', al.gravAction, mobile ? '78% center' : 'center', t.home.forestH2, t.home.forestP]] : [['l_race1', al.lrace1, mobile ? '60% center' : 'center', t.home.bandH2, t.home.bandP], ['l_race2', al.lrace2, mobile ? '55% center' : 'center', EX[lang].cityH, EX[lang].cityP]]).map(x => { const im = IMG(x[0]); return { src: im.src, srcset: im.srcset, alt: x[1], pos: x[2], h: x[3], p: x[4] }; }),
+      tech: techKeys.map((k, i) => { const im = IMG(techImg[k][0]); return { n: '0' + (i + 1), h: (TECH2[lang][k] || TECH[lang][k])[0], p: (TECH2[lang][k] || TECH[lang][k])[1], src: im.src, srcset: im.srcset, alt: techImg[k][1], pos: techImg[k][2], z: techImg[k][3] || 1 }; }),
+      also: (isG ? ['racer', 'tt', 'wheels'] : isT ? ['racer', 'gravel', 'wheels'] : ['gravel', 'tt', 'wheels']).map(bikeCard),
+      bikes: ['gravel', 'racer', 'tt', 'wheels'].map(bikeCard),
+      megaBikes: ['racer', 'tt'].map(bikeCard),
+      pickChip: () => this.setState({ chip: pr.chip }),
+      stickyBar: isProduct && mobile,
+      megaOpen: mega && !mobile,
+      megaCaret: mega ? '−' : '+',
+      openMega: () => { if (!this.state.mega) this.setState({ mega: true }); },
+      closeMega: () => { if (this.state.mega) this.setState({ mega: false }); },
+      toggleMega: () => this.setState({ mega: !mega }),
+      bikesColor: ['racer', 'tt'].includes(page) || mega ? '#B87333' : '#ECE8E2',
+      navC: { gravel: page === 'gravel' ? '#B87333' : '#ECE8E2', wheels: page === 'wheels' ? '#B87333' : '#ECE8E2', henrik: page === 'henrik' ? '#B87333' : '#ECE8E2', contact: page === 'contact' ? '#B87333' : '#ECE8E2' }
+    };
+    return {
+      ...extra,
+      t, r, p,
+      isMobile: mobile, isDesktop: !mobile, menuOpen: menu && mobile,
+      menuLabel: menu ? t.close : t.menu,
+      toggleMenu: () => this.setState({ menu: !menu }),
+      showSig: this.props.showSignatureBar ?? true,
+      navBg: solid ? 'rgba(11,11,12,0.96)' : 'rgba(11,11,12,0)',
+      navBorder: solid ? '#1E1E21' : 'transparent',
+      nav: navKeys.map(k => ({ label: t.nav[k], href: r[k], color: page === k ? '#B87333' : '#ECE8E2' })),
+      langHref: this.href(other, page), langCode: other,
+      daColor: lang === 'da' ? '#ECE8E2' : '#8F8A83', enColor: lang === 'en' ? '#ECE8E2' : '#8F8A83',
+      heroRace: race, heroGravOp: race ? 0 : 1,
+      heroL1: race ? t.home.raceL1 : t.home.gravL1, heroL2: race ? t.home.raceL2 : t.home.gravL2,
+      pos: {
+        gravAction: mobile ? '79% center' : 'center',
+        raceAction: mobile ? '82% center' : 'center',
+        forest: mobile ? '60% center' : 'center'
+      },
+      op: { black: finish === 'black' ? 1 : 0, bordeaux: finish === 'bordeaux' ? 1 : 0, grey: finish === 'grey' ? 1 : 0 },
+      swatches: sw.map(k => ({ label: t.colors[k], dot: dots[k], on: finish === k, bg: finish === k ? '#232327' : 'transparent', pick: () => this.setState({ finish: k }) })),
+      chips: t.contact.chips.map((label, i) => ({ label, on: chip === i, border: chip === i ? '#B87333' : '#3A3A40', bg: chip === i ? '#B87333' : 'transparent', color: chip === i ? '#0B0B0C' : '#ECE8E2', pick: () => this.setState({ chip: i }) })),
+      sent, notSent: !sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      phone, hasPhone: !!phone, telHref: C.tel, waHref: C.wa, email: C.email, mailHref: 'mailto:' + C.email,
+      country: lang === 'da' ? 'Danmark' : 'Denmark',
+      fbHref: C.fb
+    };
+  }
+}
+</script>
+</body>
+</html>
